@@ -371,8 +371,8 @@
   // O primeiro membro é o orientador.
   banca: (
     (nome: "Prof. Dr. Paulo César Rodacki Gomes", filiacao: [Instituto Federal Catarinense]),
-    (nome: "Prof. M.e Ricardo de la Rocha Ladeira", filiacao: [Instituto Federal Catarinense]),
-    (nome: "Prof. M.e Matheus Luan Krueger", filiacao: [Instituto Federal Catarinense]),
+    (nome: "Prof. Me. Ricardo de la Rocha Ladeira", filiacao: [Instituto Federal Catarinense]),
+    (nome: "Prof. Me. Matheus Luan Krueger", filiacao: [Instituto Federal Catarinense]),
   ),
   agradecimentos: [
     Agradeço à minha família e aos meus amigos, que me apoiaram durante toda a minha trajetória acadêmica e contribuíram para que eu me tornasse quem sou hoje. Sem eles, este trabalho não seria possível.
