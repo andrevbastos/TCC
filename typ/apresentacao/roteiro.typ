@@ -33,8 +33,12 @@
 
 #s[4][Trabalhos relacionados]
 - Lacuna: cada estudo avalia *uma* representação
-- Ninguém compara representações estatisticamente
+- Nenhum dos estudos analisados compara representações estatisticamente
+- _Por que importa:_ quem faz jogo ou simulação escolhe representação e
+  algoritmo juntos, e faltava evidência para isso
 - Dang: voxels 3D · Kapi: grades 2D
+
+- _Transição:_ antes dos grafos, os algoritmos e o terreno
 
 #bloco[Fundamentação][\~4 min]
 
@@ -45,7 +49,8 @@
 - Heurística euclidiana 3D: peso da aresta é distância euclidiana → nunca superestima
 
 #s[6][Mapa de altura e Perlin]
-- Matriz $[0, 1]$ × altura $H$ · pixel → vértice
+- Matriz $[0; 1]$ × altura $H$ · pixel → vértice (*só nas grades*)
+- Malhas: volume de voxels → Marching Cubes (seção 2.3.1 faz a ressalva)
 - Perlin: ruído gradiente, contínuo, relevo natural
 
 #s[6][Oitavas]
@@ -57,19 +62,33 @@
 - Pers.: quanto a amplitude cai → alta = áspero
 - Onda: tamanho da 1ª oitava → menor = feições menores
 
+#s[7][Voxels e Marching Cubes]
+- Grades: o mapa de altura já basta
+- Vértices e dual precisam de malha → colunas preenchidas com voxels
+- MC: 8 cantos de cada célula → quais triângulos colocar
+- _Se perguntarem Transvoxel:_ só as células regulares (= casos do MC); uma
+  única resolução, sem células de transição
+
 #s[8][Representações]
 - 2.5D: altura contínua, 8 vizinhos, sem cavidades
 - Voxel: altura inteira, 4 vizinhos
 - Vértices: malha do Marching Cubes · dual: triângulo → vértice (navmesh), \~2× vértices
 - Peso = distância 3D · nada removido por transitabilidade
 
+- _Transição:_ com as quatro representações, como foram comparadas?
+
 #bloco[Implementação e metodologia][\~4 min]
 
 #s[9][Pipeline]
-- Semente → mapa → grades direto
-- Malhas: volume de voxels → Marching Cubes → vértices/dual
+- Semente → mapa → duas grades direto
+- Malhas: mapa → volume de voxels → Marching Cubes → vértices/dual
 - Consulta → vértice mais próximo · 4 algoritmos no mesmo grafo
 - Construção do grafo fora do tempo medido
+
+#s[9][Implementação]
+- Já existiam: Graph (Estruturas de Dados 2) e IFCG (Computação Gráfica)
+- Do TCC: gerador, representações, buscas, lwGraph, TaskMaster, coleta
+- Imagem: mesmo terreno, 4 caminhos; visualizador não participa da coleta
 
 #s[10][Variáveis e níveis]
 - 4 × 4 × 4 · um parâmetro por vez
@@ -82,31 +101,41 @@
 - Nível entre terrenos; algoritmo e representação dentro
 - Tukey: quem difere de quem · $eta^2_p$: tamanho do efeito (0 a 1)
 
+- _Transição:_ com esse protocolo, o que apareceu?
+
 #bloco[Resultados][\~8 min]
 
 #s[12][Tempo de busca]
 - Como ler: painel = algoritmo, linha = representação, *eixo log*
 - GBFS \~2 ms vs. Dijkstra centenas de ms
-- Dual mais lento (\~2× vértices) · ordem igual nos 4 testes
-- Dijkstra: 2.5D mais lenta que voxel (2× arestas) · WA\*: o contrário
+- Dual mais lento (\~2× vértices) · ordem da média igual nos 4 testes
+- *Cada painel tem seu próprio eixo*: não comparar alturas entre painéis
+- Ordem das representações é da *média*
+- Dijkstra e A\*: 2.5D mais lenta que voxel (hipótese: 2× arestas)
+- WA\*: 2.5D mais rápida; vértices também passa a voxel
 
 #s[13][A\* × Dijkstra]
 - Tudo é A\* ÷ Dijkstra no mesmo terreno
 - 2.5D: 35–42% menos expansões, *mesmo tempo*
 - Voxel: \~3% (não signif.), 22–26% *mais lento*
+- Vértices: A\* 3–7% mais rápido · dual: 2–5% mais lento
+- Coluna p: só das *expansões*
 - Inicialização < 0,5%: não explica
 - Hipótese: custo por vértice ($h$ + lista aberta 2×) → A1
 
 #s[14][Custo relativo]
 - 1 = ótimo (Dijkstra)
-- WA\* \~3% acima (bem abaixo do limite de 50%)
+- Só comparável *dentro* da mesma representação
+- WA\* 3–4% acima (bem abaixo do limite de 50%)
 - GBFS 18–28% acima
 
 #s[15][Efeito do terreno]
 - Razão = maior nível ÷ menor nível
 - Mais detalhe → mais tempo · persistência: 4×
 - Onda maior → relevo suave → 0,41
-- Escala: tempo ×2,81, custo não muda (p = 0,059)
+- Escala: tempo ×2,81, custo sem diferença significativa (p = 0,059)
+
+- _Transição:_ isso é a média, que esconde diferenças entre combinações
 
 #s[16][Depende da combinação]
 - *Eixo log!*
@@ -117,22 +146,32 @@
 
 #s[17][Recomendações]
 - Depende da prioridade
+- WA\* com persistência 0,7: 128 ms na 2.5D, acima dos 98 ms do Dijkstra na voxel
 - Tempo → GBFS + 2.5D (custo +18–28%)
 - Ótimo e menos memória → Dijkstra + voxel
 - Equilíbrio → WA\* + 2.5D (pico maior)
 - Vértices/dual não lideram nada aqui (sem cavidades) · dual: 3,3–14,9 s de construção → A5
 
+- _Transição:_ voltando à pergunta de pesquisa
+
 #bloco[Conclusão][\~3 min]
 
 #s[18][Conclusão]
-- Resposta: sim, os dois influenciam, *conforme o algoritmo*
-- Nenhuma combinação vence tudo · A\* sem ganho de tempo
+- Nas condições testadas, sim: os dois influenciam, *conforme o algoritmo*
+- Responde em parte: as causas ficam como hipótese
+- Nenhuma combinação vence tudo · A\* sem ganho de tempo na média
+- Persistência: maior efeito *nas faixas testadas*
 - Objetivos cumpridos
+- _Fechar:_ contribui com pesquisa (metodologia reproduzível) e integra
+  grafos, computação gráfica, estruturas de dados, IA, concorrência e
+  estatística
 
 #s[19][Limitações e futuros]
 - Resíduos não normais → p com cautela (A2)
 - WA\* só $w$ = 1,5 · só Perlin, uma máquina
 - Consultas canto a canto · construção só descritiva
+- Estrutura e geometria misturadas: cada representação traz o seu tamanho e
+  a sua geometria
 - Futuro: terrenos reais, obstáculos dinâmicos, outros $w$
 
 #colbreak()
@@ -159,6 +198,74 @@
   [Pico da lista aberta por nível], [A14],
 )
 
+#bloco[Frases para treinar][falar em voz alta]
+
+#let f(pergunta, resposta) = block(above: 0.8em, below: 0.3em, breakable: false)[
+  #text(weight: "bold", fill: verde, pergunta) \
+  #emph[“#resposta”]
+]
+
+#f[Por que log?][Um terreno mais difícil não soma 10 ms, ele multiplica o
+tempo. E quanto maior o tempo, maior a variação. O log transforma
+multiplicação em soma, que é como a ANOVA trabalha, e deixa a variação mais
+parecida entre os grupos. Por isso os resultados são razões, como 4 vezes.]
+
+_Cuidado:_ a transformação log foi nos *dados*, antes da ANOVA; o eixo log é
+só *visual*. Dizer "adequada", não "necessária".
+
+#f[Por que ANOVA?][Para saber se as diferenças entre as médias são maiores do
+que se esperaria do acaso, testando os fatores e as combinações deles juntos.]
+
+#f[Por que _split-plot_?][Cada nível tem seus 50 terrenos, mas as 16
+combinações rodam no mesmo terreno. Como essas medidas não são independentes,
+o modelo separa o erro entre terrenos do erro dentro do terreno.]
+
+#f[Por que Greenhouse-Geisser?][Medidas repetidas pressupõem esfericidade: as
+diferenças entre pares de condições têm variância parecida. A correção deixa
+o teste mais conservador se isso não vale.]
+
+#f[Por que Tukey?][A ANOVA diz que alguém difere. O Tukey diz quem,
+controlando os falsos positivos de comparar muitos pares.]
+
+#f[Por que $eta^2_p$?][O p diz se há evidência de efeito. O $eta^2_p$ diz o
+tamanho dele, sem contar a variação dos outros fatores.]
+
+#f[Por que média geométrica?][É a média no log, convertida de volta. Combina
+com razões e é menos puxada por valores extremos.]
+
+#f[Por que o terreno é a unidade?][As duas consultas do mesmo terreno não são
+amostras independentes. Contar cada uma inflaria o n.]
+
+#f[Gráfico do slide 12][Cada painel é um algoritmo e cada linha, uma
+representação. O tempo está em escala log, e cada painel tem seu eixo, então
+não comparem alturas entre painéis. Todas as linhas sobem: escala maior, mais
+tempo. O dual fica no topo. Mas a ordem das demais muda: no Dijkstra e no A\*,
+a voxel é a mais rápida. No WA\*, é a 2.5D.]
+
+#f[Gráfico do slide 16][Em log, a inclinação mostra por quanto o tempo
+multiplica. Linhas paralelas crescem na mesma proporção. Olhem só o WA\*: a
+2.5D sobe 39,9 vezes e a voxel, 2,4. As linhas se cruzam. Isso é interação: o
+efeito da persistência depende da representação.]
+
+#f[E o uso de IA?][Como declarei, usei IA na revisão e em trechos do texto,
+nas tabelas, nas funções de aquisição e no tratamento estatístico. O estudo, o
+software base e os experimentos são meus, e revisei o que foi gerado.]
+
+#f[Se aprofundarem além disso][Essa dedução eu precisaria consultar, mas o
+motivo da escolha foi...]
+
+_Completar com o motivo, na frase correspondente acima._
+
+#f[Vem da representação ou do número de vértices?][Não dá para separar, e
+declarei isso como ameaça. Cada representação já traz o seu tamanho.]
+
+#f[O custo relativo compara representações?][Não, só algoritmos dentro da
+mesma representação, porque a referência é o Dijkstra no mesmo grafo.]
+
+#f[O que é seu e o que já existia?][Graph e IFCG são bibliotecas minhas
+anteriores. O gerador, as representações, as buscas instrumentadas, o lwGraph e
+o TaskMaster são do TCC.]
+
 #bloco[Para entender a estatística][estudo, não ler]
 
 #let q(t) = block(above: 0.8em, below: 0.3em,
@@ -173,15 +280,17 @@ pressupõe. Efeito colateral útil: no log, *diferença vira razão*. Por isso
 os resultados aparecem como "2,81×", "A\* ÷ Dijkstra", e não como "+80 ms".
 
 #q[Eixo log nos gráficos (12 e 16)]
-O eixo vai de \~1 ms (GBFS) a \~2 000 ms (dual): em escala linear, GBFS e
-as grades virariam uma linha colada no zero. No eixo log, cada marca
-*multiplica* (1, 10, 100, 1 000), não soma.
+Cada painel tem seu próprio eixo: o do GBFS vai até \~10 ms, o do Dijkstra
+passa de 1.000 ms. Alturas iguais em painéis diferentes *não* são tempos
+iguais. Dentro do painel, em escala linear, as grades ficariam coladas no
+zero perto do dual. No eixo log, cada marca
+*multiplica* (1; 10; 100; 1.000), não soma.
 - Mesma distância vertical = mesma razão: 3 → 30 sobe o mesmo que 30 → 300.
 - Inclinação = quanto o tempo *multiplica*, não quanto soma.
 - Linhas paralelas = mesmo crescimento relativo; linhas que abrem ou se
   cruzam = interação (o efeito depende da combinação).
-- Exemplo slide 16, WA\*: a linha da 2.5D sobe muito mais (3 → 120 ms,
-  39,9×) que a da voxel (45 → 110 ms, 2,4×), embora termine perto dela.
+- Exemplo slide 16, WA\*: a linha da 2.5D sobe muito mais (3,2 → 128 ms,
+  39,9×) que a da voxel (49 → 119 ms, 2,4×), embora termine um pouco acima dela.
 
 #q[Média geométrica]
 É a média feita no log e convertida de volta: $root(n, x_1 dots x_n)$.
@@ -190,9 +299,9 @@ aritmética 50,5; geométrica 10. Todos os valores da apresentação são
 médias geométricas dos terrenos.
 
 #q[Barras (intervalo de confiança de 95%)]
-Faixa onde a média verdadeira provavelmente está. Barra curta = pouca
-variação entre os 50 terrenos daquele ponto. Nos gráficos elas quase não
-aparecem: os resultados são estáveis.
+Faixa onde a média verdadeira provavelmente está. Barra curta = média
+estimada com precisão; depende da variação entre os terrenos e de quantos
+são (50). Nos gráficos elas quase não aparecem, exceto na WA\*.
 
 #q[p-valor]
 Responde: "essa diferença pode ser só acaso?". p < 0,05 → é
@@ -203,7 +312,8 @@ que há diferença.
 #q[$eta^2_p$ (eta-quadrado parcial)]
 Diz *o tamanho* do efeito: fração da variação explicada por aquele fator,
 desconsiderando os outros. Vai de 0 a 1. Persistência no tempo:
-$eta^2_p$ = 0,951 → quase toda a variação entre níveis vem dela.
+$eta^2_p$ = 0,951 → o nível responde por 95% da soma entre a sua variação e
+a do seu erro (não 95% da variação total).
 Interação nível × representação = 0,915 → o efeito do nível muda muito de
 uma representação para outra.
 
@@ -234,7 +344,7 @@ O p do slide 13 vem dele.
 
 #q[Shapiro-Wilk]
 Testa se os resíduos são normais; W perto de 1 = próximo da normal. Com
-3 200 observações, rejeita até desvios pequenos (W = 0,86–0,99). Log e
+3.200 observações, rejeita até desvios pequenos (W = 0,86–0,99). Log e
 desenho balanceado reduzem o impacto na ANOVA, mas os p são lidos com
 cautela (A2).
 

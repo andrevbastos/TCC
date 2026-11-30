@@ -4,9 +4,10 @@
 
 #let verde-texto = rgb("#0B0F0D")
 #let verde = rgb("#1D6933")
-#let cinza = rgb("#5B605D")
+#let cinza = rgb("#3A3F3C")
 #let branco = rgb("#F2F5F3")
 #let verde-claro = rgb("#E6EEE8")
+#let zebra = rgb("#CFE0D4")
 #let fonte = ("IBM Plex Sans", "Arial")
 
 #set page(width: 720pt, height: 405pt, margin: 0pt)
@@ -21,7 +22,7 @@
 #let canto(corpo) = place(
   top + left, dx: 667.1pt, dy: 367.2pt,
   box(width: 43.2pt, height: 31pt, align(right + horizon,
-    text(size: 12pt, corpo))),
+    text(size: 14pt, corpo))),
 )
 #let numero = context canto[#contador.display()/#contador.final().first()]
 #let numero-apx = context canto[A#contador-apx.display()]
@@ -60,14 +61,14 @@
   if nota != none {
     place(top + left, dx: 36pt, dy: 369.3pt, box(
       width: 625pt, height: 26.7pt,
-      align(left + horizon, text(size: 13pt, fill: cinza, nota)),
+      align(left + horizon, text(size: 14pt, fill: cinza, nota)),
     ))
   }
   if apendice { numero-apx } else if contado { numero }
 }
 
 // Legenda de figura.
-#let legenda(corpo) = align(center, text(size: 14pt, fill: cinza, corpo))
+#let legenda(corpo) = align(center, text(size: 16pt, fill: cinza, corpo))
 
 // Tabela com cabeçalho na cor da faixa.
 #let tabela(tamanho: 16pt, ..args) = {
@@ -76,7 +77,7 @@
   table(
     stroke: none,
     inset: (x: 10pt, y: 6pt),
-    fill: (_, y) => if y == 0 { verde } else if calc.even(y) { verde-claro },
+    fill: (_, y) => if y == 0 { verde } else if calc.even(y) { zebra },
     ..args,
   )
 }
@@ -84,7 +85,7 @@
 // Subtítulo de coluna ou bloco.
 #let sub(corpo) = text(weight: "bold", fill: verde, corpo)
 // Valor do nível em linha menor, abaixo do número.
-#let nv(corpo) = text(size: 12pt, fill: cinza, corpo)
+#let nv(corpo) = text(size: 14pt, fill: cinza, corpo)
 
 // Caixa de esquema (protocolo, modelo).
 #let caixa(largura: 190pt, corpo) = box(
@@ -94,7 +95,11 @@
 
 // Imagem com legenda curta abaixo.
 #let fig(caminho, cap, ..args) = align(center, stack(
-  spacing: 6pt, image(caminho, ..args), text(size: 14pt, fill: cinza, cap)))
+  spacing: 6pt, image(caminho, ..args), text(size: 16pt, fill: cinza, cap)))
+// Ruído com borda, para as áreas claras não se misturarem ao fundo.
+#let fig-ruido(caminho, cap, width: 250pt) = align(center, stack(
+  spacing: 6pt, box(stroke: 1pt + verde-texto, image(caminho, width: width)),
+  text(size: 16pt, fill: cinza, cap)))
 
 // ---------------------------------------------------------------- Capa ---
 // A capa não conta nem exibe número.
@@ -171,12 +176,29 @@
   - Essencial em jogos e simulações #cite(<pathfinding_game_dev>)
   - 2D: custo uniforme; 3D: custo depende da altura
 
-  #v(4pt)
+  // Figuras sem a margem branca e com os rótulos "1" e "?" reforçados. Os
+  // arquivos originais não mudam: o ajuste é aplicado na exibição.
+  #let rotulo = regex("fill:#d40000;stroke:none\"")
+  #let svg-2d = read("images/2d.svg").replace(rotulo,
+    "fill:#d40000;stroke:#d40000;stroke-width:0.7;font-weight:bold\"")
+  // Sem contorno no "?", para o ponto não grudar na curva.
+  #let svg-3d = read("images/3d.svg").replace(rotulo,
+    "fill:#d40000;stroke:none;font-weight:bold;font-size:12.5px\"")
+  // Afasta cada "?" da sua aresta.
+  #for (de, para) in (
+    ("684.46393", "680.5"), ("438.65668", "436.5"),
+    ("712.67889", "708.7"), ("410.71136", "408.5"),
+    ("755.1983", "752.5"), ("383.02057", "379.5"),
+    ("817.2132", "817.5"), ("376.38934", "372.5"),
+  ) { svg-3d = svg-3d.replace("\"" + de + "\"", "\"" + para + "\"") }
+  #let grafo(svg, lado, altura) = box(
+    width: lado, height: altura, clip: true,
+    place(center + horizon, image(bytes(svg), format: "svg", width: lado)))
   #grid(
-    columns: (1fr, 1fr),
+    columns: (auto, 1fr),
     align: center + horizon,
-    image("images/2d.svg", height: 185pt),
-    image("images/3d.svg", height: 205pt),
+    grafo(svg-2d, 232pt, 204pt),
+    grafo(svg-3d, 345pt, 214pt),
   )
 ]
 
@@ -213,7 +235,7 @@
     columns: (auto, 1fr, 1fr, 1fr),
     align: left + horizon,
     cab[Critério], cab[Este trabalho],
-    cab[Dang et al. #cite(<dang2025adapting>)],
+    cab[Dang #cite(<dang2025adapting>)],
     cab[Kapi et al. #cite(<Kapi2022>)],
     [Espaço], [Terrenos 3D (Perlin)], [Ambientes 3D em _voxels_],
     [Grades 2D planas],
@@ -257,14 +279,14 @@
     column-gutter: 24pt,
     align: horizon,
     [
-      - Pixel $(i, j)$ vira o vértice $(i, e(i, j), j)$
+      - Nas grades, o pixel $(i, j)$ vira o vértice $(i, e(i, j), j)$
       - Ruído de Perlin: relevo contínuo e suave #cite(<perlin1985image>)
       - Soma de $N$ oitavas #cite(<patel_terrain_noise>)
       #v(6pt)
       $ f_i = f dot l^i, quad a_i = a_0 dot p^i $
       $ R(x, y) = sum_(i=0)^(N-1) a_i dot "ruído"(x dot f_i, y dot f_i) $
     ],
-    fig("images/oitavas.png", [Mapa de altura (500 × 500 px)],
+    fig-ruido("images/oitavas.png", [Mapa de altura (500 × 500 px)],
       width: 250pt),
   )
 ]
@@ -278,11 +300,11 @@
       columns: 3,
       column-gutter: 8pt,
       row-gutter: 12pt,
-      ..range(1, 7).map(i => fig("images/oitavas/octave_" + str(i) + ".png",
-        $i = #(i - 1)$, width: 105pt)),
+      ..range(1, 7).map(i => fig-ruido("images/oitavas/octave_" + str(i) + ".png",
+        $i = #(i - 1)$, width: 115pt)),
     ),
     text(size: 36pt, fill: verde, weight: "bold")[=],
-    fig("images/oitavas.png", [Soma das seis oitavas], width: 230pt),
+    fig-ruido("images/oitavas.png", [Soma das seis oitavas], width: 225pt),
   )
 ]
 
@@ -290,8 +312,8 @@
 #let parametro(a, ca, b, cb) = grid(
   columns: (1fr, 1fr),
   column-gutter: 24pt,
-  fig(a, ca, width: 255pt),
-  fig(b, cb, width: 255pt),
+  fig-ruido(a, ca, width: 276pt),
+  fig-ruido(b, cb, width: 276pt),
 )
 
 #slide[Parâmetros de geração: lacunaridade][
@@ -305,8 +327,24 @@
 ]
 
 #slide(continua: true)[Parâmetros de geração: comprimento de onda][
-  #parametro("images/freq_baixa.png", [500 px],
-    "images/freq_alta.png", [200 px])
+  #parametro("images/freq_alta.png", [200 px],
+    "images/freq_baixa.png", [500 px])
+]
+
+#slide(continua: true)[_Voxels_ e Marching Cubes][
+  #grid(
+    columns: (320pt, 1fr),
+    column-gutter: 24pt,
+    align: horizon,
+    image("images/heightmap_to_mesh.png", width: 320pt),
+    [
+      - Cada coluna é preenchida até a altura arredondada
+      - Cada célula: 8 cantos, cheios ou vazios
+      - 256 casos: a tabela define os triângulos
+        #cite(<lorensen_cline_marching_cubes>)
+      - Malha usada pelos grafos de vértices e dual
+    ],
+  )
 ]
 
 // Representação navegável: imagem, nome e tópicos.
@@ -329,7 +367,7 @@
       - Vizinhança de 8 direções
     ],
     rep("images/voxel.png", [Grade voxelizada])[
-      - Altura inteira (_voxels_)
+      - Altura arredondada, sem volume
       - Vizinhança de 4 direções
     ],
   )
@@ -354,11 +392,30 @@
 // ======================================== Implementação e metodologia ===
 
 #slide[Pipeline experimental][
-  #align(center, image("images/pipeline_hor.svg", width: 100%))
-  #v(14pt)
-  #fig("images/heightmap_to_mesh.png",
-    [Malha extraída por Marching Cubes
-      #cite(<lorensen_cline_marching_cubes>)], height: 130pt)
+  // Avança sobre as margens para ampliar o diagrama.
+  #pad(x: -28pt, image("images/pipeline_hor.svg", width: 100%))
+]
+
+#slide(continua: true)[Implementação][
+  #grid(
+    columns: (320pt, 1fr),
+    column-gutter: 24pt,
+    align: horizon,
+    fig("images/cena.png", [Dijkstra (vermelho), A\* (azul), \
+      GBFS (verde) e WA\* (roxo)], width: 300pt),
+    [
+      #sub[Bibliotecas anteriores do autor]
+      - Graph e IFCG
+
+      #sub[Desenvolvido no TCC]
+      - Gerador de terrenos
+      - Quatro representações
+      - Buscas instrumentadas
+      - Estrutura leve `lwGraph<T>`
+      - _TaskMaster_ (concorrência)
+      - Coleta e análise
+    ],
+  )
 ]
 
 #slide[Variáveis e níveis][
@@ -371,10 +428,10 @@
     columns: (auto, 1fr, 1fr),
     align: left + horizon,
     cab[Teste], cab[Níveis], cab[Fixos],
-    [Escala], [500, 600, 700, 800], [$l$ = 2, $p$ = 0,5],
-    [Lacunaridade], [1,5; 1,75; 2; 2,25], [$p$ = 0,5, onda 250],
-    [Persistência], [0,3; 0,433; 0,567; 0,7], [$l$ = 2, onda 250],
-    [Comp. de onda], [200, 275, 350, 500], [$l$ = 2, $p$ = 0,5],
+    [Escala], [500; 600; 700; 800], [$l$ = 2; $p$ = 0,5; $H$ e onda acompanham],
+    [Lacunaridade], [1,5; 1,75; 2; 2,25], [$p$ = 0,5; onda 250],
+    [Persistência], [0,3; 0,433; 0,567; 0,7], [$l$ = 2; onda 250],
+    [Comp. de onda], [200; 275; 350; 500], [$l$ = 2; $p$ = 0,5],
   )
   #v(8pt)
   50 terrenos por nível · 2 consultas por terreno
@@ -422,7 +479,8 @@
       #sub[Escala]
       #v(8pt)
       - GBFS < WA\* < Dijkstra < A\*
-      - Grade 2.5D < voxelizada < vértices < dual
+      - Em média: 2.5D < voxelizada < vértices < dual
+      - Dijkstra e A\*: voxelizada é a mais rápida
       #v(10pt)
       #nota-grafico
     ],
@@ -434,7 +492,7 @@
     columns: (auto, 1fr, auto, 1fr, 1fr),
     align: (left, right, right, right, right),
     inset: (x: 10pt, y: 9pt),
-    cab[Representação], cab[Expansões \ (A\* ÷ Dijkstra)], cab[p (Tukey)],
+    cab[Representação], cab[Expansões \ (A\* ÷ Dijkstra)], cab[p das exp. \ (Tukey)],
     cab[Tempo \ (A\* ÷ Dijkstra)], cab[Inicialização \ (%)],
     [Grade 2.5D], [0,58–0,65], [< 0,001], [0,99–1,04], [0,28–0,29],
     [Grade voxelizada], [0,96–0,97], [0,10–0,23], [1,22–1,26], [0,36–0,46],
@@ -452,11 +510,13 @@
     inset: (x: 10pt, y: 10pt),
     cab[Algoritmo], cab[Escala], cab[Lacunaridade], cab[Persistência],
     cab[Comp. de onda],
+    [Dijkstra e A\*], [1], [1], [1], [1],
     [Weighted A\*], [1,037], [1,034], [1,030], [1,036],
     [GBFS], [1,228], [1,204], [1,281], [1,179],
   )
   #v(6pt)
-  #legenda[Custo do caminho ÷ custo do Dijkstra no mesmo par.]
+  #legenda[Custo do caminho ÷ custo do Dijkstra no mesmo par.
+    Comparável só dentro da mesma representação.]
 ]
 
 #slide[Efeito das características do terreno][
@@ -464,15 +524,15 @@
     columns: (auto, 1fr, 1fr, 1fr, auto),
     align: (left, center, right, right, right),
     inset: (x: 10pt, y: 10pt),
-    cab[Teste], cab[Níveis], cab[Menor nível \ (ms)],
-    cab[Maior nível \ (ms)], cab[Maior ÷ \ menor],
+    cab[Teste], cab[Níveis], cab[No menor \ nível (ms)],
+    cab[No maior \ nível (ms)], cab[Maior ÷ \ menor],
     [Escala], [500 → 800], [46,1], [129,7], [2,81],
     [Lacunaridade], [1,5 → 2,25], [29,6], [65,9], [2,23],
     [Persistência], [0,3 → 0,7], [27,5], [112,5], [4,09],
     [Comp. de onda], [200 → 500], [58,6], [24,1], [0,41],
   )
   #v(6pt)
-  #legenda[Tempo de busca; média de todos os algoritmos e representações.]
+  #legenda[Tempo de busca; média geométrica de todos os algoritmos e representações.]
 ]
 
 #slide[O efeito do terreno depende da combinação][
@@ -486,7 +546,7 @@
       #sub[Persistência]
       #v(8pt)
       - Eixo do tempo em escala log
-      - WA\*: 39,9× na 2.5D, 2,4× na voxelizada
+      - WA\*: 39,9× na 2.5D; 2,4× na voxelizada
       #v(10pt)
       #nota-grafico
     ],
@@ -499,10 +559,11 @@
     align: left + horizon,
     inset: (x: 10pt, y: 10pt),
     cab[Prioridade], cab[Combinação], cab[Ressalva],
-    [Menor tempo], [GBFS + grade 2.5D], [Caminhos 18–28% mais caros],
+    [Menor tempo], [GBFS + grade 2.5D], [Caminhos 18–28% mais caros (média das representações)],
     [Caminho ótimo e \ menor pico], [Dijkstra + grade voxelizada],
     [Ótimo só no grafo voxelizado],
-    [Equilíbrio], [WA\* + grade 2.5D], [Custo \~3% acima; maior pico],
+    [Equilíbrio], [WA\* + grade 2.5D], [Custo 3–4% acima (média das representações); maior pico; perde a
+    vantagem com persistência alta],
   )
 ]
 
@@ -510,9 +571,10 @@
 
 #slide[Conclusão][
   - Representação e terreno alteram o desempenho, conforme o algoritmo
+  - Persistência: maior efeito no tempo, nas faixas testadas (4,09×)
   - Nenhuma combinação é a melhor em todos os critérios
-  - A\* expande menos que o Dijkstra, sem ganho de tempo
-  - GBFS é a mais rápida; WA\* é o meio-termo
+  - A\* expande menos que o Dijkstra, sem ganho de tempo na média
+  - GBFS é a mais rápida (custo +18–28%); WA\* é o meio-termo (+3–4%)
   - Objetivos cumpridos
 ]
 
@@ -527,7 +589,9 @@
       - Resíduos não normais
       - WA\* só com $w$ = 1,5
       - Só ruído de Perlin, um computador
-      - Construção dos grafos fora da análise
+      - Só consultas de canto a canto
+      - Estrutura e geometria não isoladas
+      - Construção dos grafos fora da análise estatística
     ],
     [
       #sub[Trabalhos futuros]
@@ -558,7 +622,7 @@
 // Slides de reserva para perguntas da banca, depois da capa final.
 
 #slide(apendice: true)[A\* × Dijkstra: custo por vértice][
-  - Pico da lista aberta: A\* 3 094–4 180; Dijkstra 1 463–2 048
+  - Pico da lista aberta: A\* 3.094–4.180; Dijkstra 1.463–2.048
   - $h(n)$ calculada a cada vértice gerado (raiz quadrada)
   - Mais `push`/`pop` no _heap_ ($O(log n)$ cada)
   - Inicialização < 0,5% do tempo: não explica
@@ -586,14 +650,14 @@
       [Onda], [0,870], [0,898], [0,925], [0,952],
     ),
     tab-w([Entre terrenos],
-      [Escala], [0,988], [0,969], [0,988], [0,967],
-      [Lac.], [0,996], [0,994], [0,986], [0,977],
-      [Pers.], [0,989], [0,989], [0,976], [0,945],
-      [Onda], [0,995], [0,996], [0,994], [0,923],
+      [Escala], [0,988], [*0,969*], [0,988], [*0,967*],
+      [Lac.], [0,996], [0,994], [*0,986*], [*0,977*],
+      [Pers.], [0,989], [0,989], [*0,976*], [*0,945*],
+      [Onda], [0,995], [0,996], [0,994], [*0,923*],
     ),
   )
-  #legenda[Dentro: todos com p < 0,001 (n = 3 200; custo: 1 600). Entre
-    (n = 200): destaque para p < 0,05.]
+  #legenda[Dentro: todos com p < 0,001 (n = 3.200; custo: 1.600). Entre
+    (n = 200): negrito para p < 0,05.]
   #v(8pt)
   #set text(size: 18pt)
   - Com n grande, o teste rejeita até desvios pequenos
@@ -654,12 +718,12 @@
   #tabela(
     columns: (auto, auto, 1fr, auto, 1fr),
     align: (left, right, right, right, right),
-    cab[Representação], cab[|A|/|V|], cab[|V| (mil)], cab[|V|/coluna],
+    cab[Representação], cab[|A|/|V|], cab[|V| (milhões)], cab[|V|/coluna],
     cab[Construção (s)],
-    [Grade 2.5D], [3,99], [250–640], [1], [0,03–0,08],
-    [Grade voxelizada], [2,00], [250–640], [1], [0,03–0,09],
-    [Grafo de vértices], [2,99–3,00], [516–1 998], [2,1–6,5], [0,11–0,52],
-    [Grafo dual], [1,50], [1 030–3 989], [4,1–12,9], [2,51–10,72],
+    [Grade 2.5D], [3,99], [0,250–0,640], [1], [0,03–0,08],
+    [Grade voxelizada], [2,00], [0,250–0,640], [1], [0,03–0,09],
+    [Grafo de vértices], [2,99–3,00], [0,516–1,998], [2,1–6,5], [0,11–0,52],
+    [Grafo dual], [1,50], [1,030–3,989], [4,1–12,9], [2,51–10,72],
     [Marching Cubes], [—], [—], [—], [0,79–4,18],
   )
   #v(10pt)
@@ -667,8 +731,8 @@
     245 ms.]
 ]
 
-#slide(apendice: true)[Do mapa de altura ao grafo][
-  #fig("images/pixel_to_vertex.png", [Cada pixel vira um vértice
+#slide(apendice: true)[Do mapa de altura às grades][
+  #fig("images/pixel_to_vertex.png", [Grades: cada pixel vira um vértice
     $(i, e(i, j), j)$], width: 620pt)
 ]
 
@@ -694,7 +758,7 @@
   - Extremos associados ao vértice mais próximo (busca linear)
   - Mesmo par para os quatro algoritmos
   - Nenhuma aresta removida: sempre há caminho
-  - Dijkstra expande > 99,4% do grafo
+  - Dijkstra expande > 99,4% do grafo (consulta de canto a canto)
 ]
 
 #slide(apendice: true)[lwGraph\<T\>][
@@ -715,8 +779,8 @@
       ```),
     [
       #set text(size: 18pt)
-      - Dados contíguos: localidade ao percorrer vizinhos
-      - Lista, não matriz: grafos esparsos (matriz: $6,25 times 10^10$
+      - Vizinhos de cada vértice contíguos: localidade ao percorrê-los
+      - Lista, não matriz: grafos esparsos (matriz: $"6,25" times 10^10$
         posições)
       - Não direcionado: `addEdge` nos dois sentidos
       - Busca recebe `const&`: leitura concorrente sem _lock_
@@ -748,8 +812,8 @@
     cab[Dimensão], cab[Tempo seq. (ms)], cab[FPS seq.], cab[Tempo par. (ms)],
     cab[FPS par.],
     [100 × 100], [25,6], [38,69], [49,8], [59,31],
-    [500 × 500], [585,3], [1,71], [1 071,0], [59,25],
-    [1000 × 1000], [2 295,0], [0,44], [3 897,5], [59,59],
+    [500 × 500], [585,3], [1,71], [1.071,0], [59,25],
+    [1.000 × 1.000], [2.295,0], [0,44], [3.897,5], [59,59],
   )
   #v(6pt)
   #legenda[Integrado ao motor, limite de 60 FPS. Geração do terreno, sem
@@ -775,14 +839,14 @@
     inset: (x: 8pt, y: 7pt),
     cab[Teste], cab[Nível 1], cab[Nível 2], cab[Nível 3], cab[Nível 4],
     cab[4/1], cab[$eta^2_p$],
-    [Escala], [69 781 \ #nv[(500)]], [100 618 \ #nv[(600)]],
-    [129 516 \ #nv[(700)]], [174 030 \ #nv[(800)]], [2,49], [0,828],
-    [Lacunaridade], [47 145 \ #nv[(1,5)]], [56 213 \ #nv[(1,75)]],
-    [70 756 \ #nv[(2)]], [99 115 \ #nv[(2,25)]], [2,10], [0,790],
-    [Persistência], [43 945 \ #nv[(0,3)]], [57 721 \ #nv[(0,433)]],
-    [92 691 \ #nv[(0,567)]], [167 002 \ #nv[(0,7)]], [3,80], [0,929],
-    [Comp. de onda], [88 368 \ #nv[(200)]], [63 768 \ #nv[(275)]],
-    [50 966 \ #nv[(350)]], [38 539 \ #nv[(500)]], [0,44], [0,840],
+    [Escala], [69.781 \ #nv[(500)]], [100.618 \ #nv[(600)]],
+    [129.516 \ #nv[(700)]], [174.030 \ #nv[(800)]], [2,49], [0,828],
+    [Lacunaridade], [47.145 \ #nv[(1,5)]], [56.213 \ #nv[(1,75)]],
+    [70.756 \ #nv[(2)]], [99.115 \ #nv[(2,25)]], [2,10], [0,790],
+    [Persistência], [43.945 \ #nv[(0,3)]], [57.721 \ #nv[(0,433)]],
+    [92.691 \ #nv[(0,567)]], [167.002 \ #nv[(0,7)]], [3,80], [0,929],
+    [Comp. de onda], [88.368 \ #nv[(200)]], [63.768 \ #nv[(275)]],
+    [50.966 \ #nv[(350)]], [38.539 \ #nv[(500)]], [0,44], [0,840],
   )
   #v(6pt)
   #legenda[Todos com p < 0,001.]
@@ -795,14 +859,14 @@
     inset: (x: 8pt, y: 7pt),
     cab[Teste], cab[Nível 1], cab[Nível 2], cab[Nível 3], cab[Nível 4],
     cab[4/1], cab[$eta^2_p$],
-    [Escala], [2 783 \ #nv[(500)]], [3 354 \ #nv[(600)]],
-    [3 925 \ #nv[(700)]], [4 541 \ #nv[(800)]], [1,63], [0,976],
-    [Lacunaridade], [2 361 \ #nv[(1,5)]], [2 509 \ #nv[(1,75)]],
-    [2 780 \ #nv[(2)]], [3 193 \ #nv[(2,25)]], [1,35], [0,940],
-    [Persistência], [2 305 \ #nv[(0,3)]], [2 538 \ #nv[(0,433)]],
-    [3 161 \ #nv[(0,567)]], [4 155 \ #nv[(0,7)]], [1,80], [0,983],
-    [Comp. de onda], [3 025 \ #nv[(200)]], [2 688 \ #nv[(275)]],
-    [2 472 \ #nv[(350)]], [2 284 \ #nv[(500)]], [0,76], [0,935],
+    [Escala], [2.783 \ #nv[(500)]], [3.354 \ #nv[(600)]],
+    [3.925 \ #nv[(700)]], [4.541 \ #nv[(800)]], [1,63], [0,976],
+    [Lacunaridade], [2.361 \ #nv[(1,5)]], [2.509 \ #nv[(1,75)]],
+    [2.780 \ #nv[(2)]], [3.193 \ #nv[(2,25)]], [1,35], [0,940],
+    [Persistência], [2.305 \ #nv[(0,3)]], [2.538 \ #nv[(0,433)]],
+    [3.161 \ #nv[(0,567)]], [4.155 \ #nv[(0,7)]], [1,80], [0,983],
+    [Comp. de onda], [3.025 \ #nv[(200)]], [2.688 \ #nv[(275)]],
+    [2.472 \ #nv[(350)]], [2.284 \ #nv[(500)]], [0,76], [0,935],
   )
   #v(6pt)
   #legenda[Todos com p < 0,001.]
