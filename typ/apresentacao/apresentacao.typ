@@ -60,8 +60,8 @@
     })))
   if nota != none {
     place(top + left, dx: 36pt, dy: 369.3pt, box(
-      width: 625pt, height: 26.7pt,
-      align(left + horizon, text(size: 14pt, fill: cinza, nota)),
+      width: 648pt, height: 26.7pt,
+      align(center + horizon, text(size: 14pt, fill: cinza, nota)),
     ))
   }
   if apendice { numero-apx } else if contado { numero }
@@ -461,30 +461,40 @@
 
 // ============================================== Resultados e discussões ===
 
-// Figura de resultados da monografia sem a nota do rodapé (últimos 4,6 %
-// da altura), que fica ilegível no projetor e é escrita ao lado.
-#let grafico(caminho, altura) = block(
-  width: altura * 2100 / 1740, height: altura * 0.954, clip: true,
-  place(top + left, image(caminho, height: altura)))
-#let nota-grafico = text(size: 16pt, fill: cinza)[Média geométrica dos
-  terrenos; barras: intervalo de confiança de 95%.]
+// Nota dos gráficos de resultados, no rodapé do slide.
+#let nota-grafico = [Média geométrica dos terrenos; barras: intervalo de
+  confiança de 95%.]
 
-#slide[Tempo de busca][
-  #grid(
-    columns: (362pt, 1fr),
-    column-gutter: 20pt,
-    align: horizon,
-    grafico("images/scale_tempo.png", 300pt),
-    [
-      #sub[Escala]
-      #v(8pt)
-      - GBFS < WA\* < Dijkstra < A\*
-      - Em média: 2.5D < voxelizada < vértices < dual
-      - Dijkstra e A\*: voxelizada é a mais rápida
-      #v(10pt)
-      #nota-grafico
-    ],
-  )
+// Recorta uma faixa horizontal (y0–y1, em pixels) de uma figura de
+// 2100 px de largura, exibida com a largura dada.
+#let faixa(caminho, largura, y0, y1) = block(
+  width: largura, height: (y1 - y0) / 2100 * largura, clip: true,
+  place(top + left, dy: -y0 / 2100 * largura,
+    image(caminho, width: largura, height: 1740 / 2100 * largura)))
+
+// Metade de uma figura 2×2 de resultados: legenda + linha de cima
+// (Dijkstra e A*) ou de baixo (Weighted A* e GBFS), ampliada.
+#let metade(caminho, linha) = align(center, stack(
+  faixa(caminho, 500pt, 0, 100),
+  if linha == 1 { faixa(caminho, 500pt, 110, 895) }
+  else { faixa(caminho, 500pt, 885, 1680) },
+))
+
+#slide(nota: nota-grafico)[Tempo de busca: Dijkstra e A\*][
+  #metade("images/scale_tempo.png", 1)
+  #v(6pt)
+  #align(center, box(align(left)[
+    - Teste de escala; voxelizada é a mais rápida nos dois
+  ]))
+]
+
+#slide(continua: true, nota: nota-grafico)[Tempo de busca: Weighted A\* e GBFS][
+  #metade("images/scale_tempo.png", 2)
+  #v(6pt)
+  #align(center, box(align(left)[
+    - GBFS < WA\* < Dijkstra < A\*
+    - Em média: 2.5D < voxelizada < vértices < dual
+  ]))
 ]
 
 #slide[A\* × Dijkstra][
@@ -535,22 +545,20 @@
   #legenda[Tempo de busca; média geométrica de todos os algoritmos e representações.]
 ]
 
-#slide[O efeito do terreno depende da combinação][
-  #grid(
-    columns: (362pt, 1fr),
-    column-gutter: 20pt,
-    align: horizon,
-    // Recorta a nota do rodapé da imagem (últimos 4,6 % da altura).
-    grafico("images/pers_tempo.png", 300pt),
-    [
-      #sub[Persistência]
-      #v(8pt)
-      - Eixo do tempo em escala log
-      - WA\*: 39,9× na 2.5D; 2,4× na voxelizada
-      #v(10pt)
-      #nota-grafico
-    ],
-  )
+#slide(nota: nota-grafico)[O efeito do terreno depende da combinação][
+  #metade("images/pers_tempo.png", 1)
+  #v(6pt)
+  #align(center, box(align(left)[
+    - Teste de persistência; eixo do tempo em escala log
+  ]))
+]
+
+#slide(continua: true, nota: nota-grafico)[O efeito do terreno depende da combinação][
+  #metade("images/pers_tempo.png", 2)
+  #v(6pt)
+  #align(center, box(align(left)[
+    - WA\*: 39,9× na 2.5D; 2,4× na voxelizada
+  ]))
 ]
 
 #slide[Recomendações][

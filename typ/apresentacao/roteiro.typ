@@ -97,7 +97,7 @@
 - Custo relativo = custo ÷ Dijkstra (ótimo)
 
 #s[11][Protocolo estatístico]
-- Unidade = terreno · log: efeitos multiplicativos
+- Unidade = terreno · *ln* das métricas: efeitos multiplicativos
 - Nível entre terrenos; algoritmo e representação dentro
 - Tukey: quem difere de quem · $eta^2_p$: tamanho do efeito (0 a 1)
 
@@ -213,6 +213,10 @@ parecida entre os grupos. Por isso os resultados são razões, como 4 vezes.]
 _Cuidado:_ a transformação log foi nos *dados*, antes da ANOVA; o eixo log é
 só *visual*. Dizer "adequada", não "necessária".
 
+#f[Log de quê?][Logaritmo natural de cada métrica, por terreno. A ANOVA
+roda nele e eu converto de volta: daí médias geométricas e razões. O eixo
+log dos gráficos é só visual.]
+
 #f[Por que ANOVA?][Para saber se as diferenças entre as médias são maiores do
 que se esperaria do acaso, testando os fatores e as combinações deles juntos.]
 
@@ -220,9 +224,9 @@ que se esperaria do acaso, testando os fatores e as combinações deles juntos.]
 combinações rodam no mesmo terreno. Como essas medidas não são independentes,
 o modelo separa o erro entre terrenos do erro dentro do terreno.]
 
-#f[Por que Greenhouse-Geisser?][Medidas repetidas pressupõem esfericidade: as
-diferenças entre pares de condições têm variância parecida. A correção deixa
-o teste mais conservador se isso não vale.]
+#f[Por que Greenhouse-Geisser?][As medidas no mesmo terreno não são
+independentes; sem esfericidade, o teste acha efeito demais. A correção reduz
+os graus de liberdade. Apliquei sempre: quando não precisa, não muda nada.]
 
 #f[Por que Tukey?][A ANOVA diz que alguém difere. O Tukey diz quem,
 controlando os falsos positivos de comparar muitos pares.]
@@ -279,12 +283,18 @@ estabiliza essa variação e aproxima os resíduos da normal, que a ANOVA
 pressupõe. Efeito colateral útil: no log, *diferença vira razão*. Por isso
 os resultados aparecem como "2,81×", "A\* ÷ Dijkstra", e não como "+80 ms".
 
+#q[Qual log?]
+Logaritmo *natural*. Por terreno, média do ln das duas consultas; ANOVA e
+intervalos nessa escala; volta com $e^x$ (média geométrica e razões). A base
+não importa: ln e log#sub[10] diferem por uma constante.
+
 #q[Eixo log nos gráficos (12 e 16)]
 Cada painel tem seu próprio eixo: o do GBFS vai até \~10 ms, o do Dijkstra
 passa de 1.000 ms. Alturas iguais em painéis diferentes *não* são tempos
 iguais. Dentro do painel, em escala linear, as grades ficariam coladas no
 zero perto do dual. No eixo log, cada marca
-*multiplica* (1; 10; 100; 1.000), não soma.
+*multiplica* (1; 10; 100; 1.000), não soma. É só *visual*: os valores
+continuam em ms (o ln é nos dados, antes da estatística).
 - Mesma distância vertical = mesma razão: 3 → 30 sobe o mesmo que 30 → 300.
 - Inclinação = quanto o tempo *multiplica*, não quanto soma.
 - Linhas paralelas = mesmo crescimento relativo; linhas que abrem ou se
@@ -310,12 +320,13 @@ Ex.: voxel, A\* expande \~3% menos, p = 0,10–0,23 → não dá para afirmar
 que há diferença.
 
 #q[$eta^2_p$ (eta-quadrado parcial)]
-Diz *o tamanho* do efeito: fração da variação explicada por aquele fator,
-desconsiderando os outros. Vai de 0 a 1. Persistência no tempo:
-$eta^2_p$ = 0,951 → o nível responde por 95% da soma entre a sua variação e
-a do seu erro (não 95% da variação total).
-Interação nível × representação = 0,915 → o efeito do nível muda muito de
-uma representação para outra.
+*Problema:* com 200 terrenos, até diferenças mínimas dão p < 0,05. *Solução:* $eta^2_p$ = variação do efeito ÷
+(variação do efeito + do seu erro), de 0 (ruído) a 1 (só efeito). Vem
+da própria ANOVA: usa as somas de quadrados (SS) da tabela, sem teste à parte
+e sem efeito da correção de Greenhouse-Geisser. "Parcial":
+ignora os outros fatores.
+*No TCC:* nível × representação 0,915 → o efeito do terreno muda muito
+com a representação.
 
 #q[Interação]
 "O efeito de A depende de B." Ex.: a persistência atrasa muito a WA\* na
@@ -332,10 +343,15 @@ para outro, por isso as comparações entre algoritmos e representações são
 tão precisas.
 
 #q[Greenhouse-Geisser]
-As medidas no mesmo terreno não são independentes; o teste supõe
-"esfericidade" (variâncias iguais entre os pares de níveis). Se isso não
-vale, o F aponta efeito com frequência demais. A correção reduz os graus
-de liberdade, deixando o teste mais conservador. Foi aplicada sempre.
+*Problema:* as 16 combinações rodam no *mesmo terreno*, e a ANOVA supõe
+*esfericidade*. *Esfericidade:* para cada par de níveis (ex.: 2.5D e voxel),
+calcula-se a diferença em cada terreno; essas diferenças variam de terreno
+para terreno. Esfericidade = essa variação é *igual para todos os pares*
+(2.5D − voxel varia tanto quanto 2.5D − dual etc.). Se não vale, o F acha
+efeito demais. *Solução:* multiplica os graus de liberdade por um $epsilon$
+(1 = esfericidade; menor = violação), o que aumenta o p. Ex.: escala,
+tempo: $epsilon$ = 0,40, gl 9 → 3,6, p 8·10#super[−8] → 0,0003.
+*No TCC:* aplicada sempre; se não precisa, $epsilon approx 1$ e nada muda.
 
 #q[Tukey]
 A ANOVA diz "algum par difere"; o Tukey diz *quais*. Ele compara todos os
