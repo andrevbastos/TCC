@@ -20,6 +20,7 @@
   dedicatoria: [],
   agradecimentos: [],
   declaracao_ia: [],
+  folha_aprovacao: none,
   epigrafe: [],
   resumo: [],
   palavras_chave: [],
@@ -89,7 +90,10 @@
 
   // Folha de aprovação no formato usado pelo curso (TCC de 2025): assinada à mão pela
   // banca após a defesa. O primeiro membro de `banca` é o orientador; os demais, membros.
-  if banca != () [
+  if folha_aprovacao != none {
+    // Folha assinada e digitalizada: substitui a folha gerada pelo template.
+    page(margin: 0pt, header: none, footer: none, image(folha_aprovacao, width: 100%, height: 100%))
+  } else if banca != () [
     #let assinatura(papel, membro) = align(center)[
       #line(length: 9cm, stroke: 0.5pt)
       #v(-0.5em)
@@ -369,6 +373,7 @@
   keywords: ("Pathfinding", "Navigable representations", "Three-dimensional terrain", "Perlin noise", "Analysis of variance"),
   
   // O primeiro membro é o orientador.
+  folha_aprovacao: "aprovacao.pdf",
   banca: (
     (nome: "Prof. Dr. Paulo César Rodacki Gomes", filiacao: [Instituto Federal Catarinense]),
     (nome: "Prof. Me. Ricardo de la Rocha Ladeira", filiacao: [Instituto Federal Catarinense]),
@@ -514,7 +519,7 @@ Para responder à questão central, é necessário realizar uma análise detalha
 
 O objetivo geral do estudo é analisar comparativa e estatisticamente o desempenho de algoritmos clássicos de busca de caminhos em diferentes representações navegáveis de terrenos 3D. Os objetivos específicos são:
 
-+ estender uma biblioteca de grafos com uma estrutura leve, voltada à busca em grafos grandes, e implementar os algoritmos _Dijkstra_, _A\*_, _Weighted A\*_ e _Greedy Best-First Search_;
++ estender uma biblioteca de grafos com uma estrutura leve, voltada à busca em grafos grandes, e implementar os algoritmos _Dijkstra_, _A\*_, _Weighted A\*_ (A\* ponderado) e _Greedy Best-First Search_ (busca gulosa pela melhor escolha);
 + desenvolver um gerador procedural de terrenos baseado em ruído de Perlin, parametrizado por lacunaridade, persistência e comprimento de onda, com resolução da grade (escala) ajustável;
 + construir quatro representações navegáveis a partir do terreno: grade de altura, grade voxelizada, grafo de vértices e grafo dual da malha;
 + desenvolver um ambiente 3D com execução concorrente para visualização das malhas e dos caminhos encontrados;
@@ -1113,7 +1118,7 @@ O _voxel_ é a unidade cúbica que divide o espaço tridimensional em uma grade 
 
 === _Marching Cubes_
 
-A extração de uma superfície a partir de um campo volumétrico pode ser feita pelo algoritmo de _Marching Cubes_, proposto por Lorensen e Cline (#cite(<lorensen_cline_marching_cubes>, form: "year")). Para cada célula do volume, o algoritmo compara os valores dos oito cantos com um limiar, classifica cada canto como acima ou abaixo dele e gera os triângulos correspondentes à configuração resultante. Como essa classificação produz 256 configurações possíveis, o algoritmo usa tabelas de casos para determinar os triângulos de cada uma.
+A extração de uma superfície a partir de um campo volumétrico pode ser feita pelo algoritmo de _Marching Cubes_ (cubos marchantes), proposto por Lorensen e Cline (#cite(<lorensen_cline_marching_cubes>, form: "year")). Para cada célula do volume, o algoritmo compara os valores dos oito cantos com um limiar, classifica cada canto como acima ou abaixo dele e gera os triângulos correspondentes à configuração resultante. Como essa classificação produz 256 configurações possíveis, o algoritmo usa tabelas de casos para determinar os triângulos de cada uma.
 
 O _Transvoxel_, apresentado por #cite(<lengyel_transvoxel>, form: "prose"), estende essa abordagem a terrenos baseados em _voxels_ em tempo real. Ele acrescenta tabelas de casos para células de transição entre níveis de detalhe distintos, o que evita rachaduras na superfície nas fronteiras entre blocos de resoluções diferentes. Neste trabalho, o volume é extraído em uma única resolução, e por isso são usadas apenas as tabelas de células regulares do _Transvoxel_, que correspondem aos casos do _Marching Cubes_. As células de transição não são utilizadas.
 
@@ -1255,7 +1260,7 @@ Este trabalho difere em dois pontos. O primeiro é a representação: o mesmo te
 
 === Kapi, Sunar e Algfoor (2022)
 
-Kapi, Sunar e Algfoor (#cite(<Kapi2022>, form: "year")) comparam algoritmos de busca em mapas de grade, entre eles _A\*_, _Jump Point Search_ e _Theta\*_ @nash2007thetastar, pelo tempo de execução e pelo número de vértices expandidos. Os experimentos são restritos a grades bidimensionais planas.
+Kapi, Sunar e Algfoor (#cite(<Kapi2022>, form: "year")) comparam algoritmos de busca em mapas de grade, entre eles _A\*_, _Jump Point Search_ (busca por pontos de salto) e _Theta\*_ @nash2007thetastar, pelo tempo de execução e pelo número de vértices expandidos. Os experimentos são restritos a grades bidimensionais planas.
 
 Em relação a esse estudo, este trabalho considera a terceira dimensão: a altura do terreno entra no peso das arestas e na heurística, que é a distância euclidiana tridimensional. Em contrapartida, _Jump Point Search_ e _Theta\*_ não são avaliados aqui.
 
@@ -1372,7 +1377,7 @@ O TaskMaster (@fig_taskmaster) implementa esse trabalho paralelo como um _pool_ 
  Nota: grafo de vértices; mapa de altura de 256 × 256 px, semente 42, 4 oitavas.
 ] <fig_cena_visualizador> \ #v(-1.5em)
 
-== lwGraph\<T\> <lwgraph>
+== Estrutura leve de grafo <lwgraph>
 
 O grafo usado nos experimentos é representado pela classe `lwGraph<T>`, uma estrutura genérica em que cada vértice armazena um dado do tipo `T`. A biblioteca Graph @graph_lib foi desenvolvida pelo autor na disciplina de Estruturas de Dados 2. Neste trabalho, ela recebeu a estrutura leve, que define a versão base `common::lwGraph<T>` e a especialização `undirected::lwGraph<T>`, usada nos experimentos, que trata as arestas como não direcionadas.
 
@@ -1382,7 +1387,7 @@ Na especialização não direcionada, `addEdge` insere a aresta nas listas dos d
 
 Para o cálculo de memória, a função `graphMemoryBytes` soma o tamanho do objeto do grafo, os dados dos vértices, os vetores de adjacência e a capacidade alocada para as arestas. Usa-se a capacidade, e não o tamanho, porque ela inclui a folga reservada pelo crescimento dos vetores, que também ocupa memória.
 
-== search.hpp <search>
+== Implementação da busca <search>
 
 Os algoritmos de busca estão no arquivo `search.hpp`, no _namespace_ `search`. Cada um deles é uma função genérica sobre `common::lwGraph<T>`, que recebe o vértice inicial, o vértice objetivo e, quando necessária, uma heurística. Todos retornam uma estrutura `SearchResult`, com o caminho encontrado, o custo acumulado e os contadores de execução. 
 
@@ -1430,7 +1435,7 @@ A soma das oitavas é dividida pela raiz quadrada da soma dos quadrados das ampl
 
 A função `generateOctaveMaps` produz um mapa por oitava, normalizado isoladamente, e `saveNoiseAsPNG` grava qualquer mapa em escala de cinza.
 
-== GraphModel e GraphFactory <graphmodel>
+== Construção das representações navegáveis <graphmodel>
 
 Cada representação navegável é descrita por uma estrutura `GraphModel`, com três campos: o nome usado na linha de comando e nos arquivos de saída (`name`), a indicação de exigência de geometria (`requiresGeometry`) e a fábrica do grafo (`create`). A fábrica é uma `std::function` que recebe um `GraphBuildInput` e devolve um `NavigationGraph`, alias de `undirected::lwGraph<Vertex3D>`. O `GraphBuildInput` reúne referências ao mapa de altura e à malha extraída, além da largura, da escala vertical e da profundidade do terreno.
 
@@ -1467,7 +1472,7 @@ Na escala, a dimensão do terreno cresce a cada passo, e a altura e o compriment
 
 Se o grafo resultante não tiver vértices, o terreno é refeito com outra semente. Se algum algoritmo não encontrar caminho entre os pares, a execução é interrompida com erro, pois isso indicaria falha na construção do grafo.
 
-=== Statistics <statistics>
+=== Registro das medições <statistics>
 
 A classe `Statistics` acumula em memória os registros de cada execução, protegidos por um _mutex_, o que permite registrar resultados a partir de mais de uma _thread_. Cada registro, do tipo `Results`, reúne:
 
@@ -1485,7 +1490,7 @@ As métricas de terreno e de consulta são calculadas depois das buscas, fora do
 
 A exportação grava um arquivo CSV, com cabeçalho e uma linha por registro. Os campos opcionais ficam vazios quando não se aplicam ao registro. O nome da coluna da variável testada é informado pelo próprio teste: Escala, Lacunaridade, Persistência ou Comprimento de Onda. Cada linha também traz o estado da máquina no início e no fim da execução, com a frequência do núcleo usado e a carga média do sistema, e o pico de memória do processo, que são os mesmos para todos os registros de um arquivo.
 
-=== coleta_completa.sh <acquire>
+=== Automação da coleta <acquire>
 
 O _script_ `coleta_completa.sh` conduz a campanha de coleta. Ele compila o executável em modo _Release_ e realiza cinco execuções. Em cada execução, roda um bloco para cada combinação de variável testada e representação, isto é, 16 blocos, cada um como um processo `tcc stats` separado, com dez terrenos por passo e quatro passos. A semente de cada execução é a semente base somada ao índice da execução.
 
