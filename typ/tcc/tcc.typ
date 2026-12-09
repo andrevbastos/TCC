@@ -28,7 +28,7 @@
   lista_ilustracoes: false,
   lista_tabelas: false,
   lista_siglas: (:),
-  lista_simbolos: (:),
+  lista_simbolos: (),
   corpo
 ) = {
   set page(
@@ -220,7 +220,7 @@
   ]
 
 
-  if type(lista_simbolos) == dictionary and lista_simbolos.len() > 0 [
+  if type(lista_simbolos) == array and lista_simbolos.len() > 0 [
     #align(center)[#text(weight: "bold")[LISTA DE SÍMBOLOS]]
     #v(1.5em)
     
@@ -360,11 +360,11 @@
   natureza_trabalho: "Trabalho de Conclusão de Curso apresentado ao curso de Bacharelado em Ciência da Computação do Instituto Federal Catarinense – Campus Blumenau, como requisito parcial para a obtenção do grau de Bacharel em Ciência da Computação.",
 
   resumo: [
-    A busca de caminhos em terrenos tridimensionais depende tanto do algoritmo de busca quanto da representação navegável construída a partir da geometria do terreno, mas essas escolhas costumam ser avaliadas isoladamente. Este trabalho analisa, de forma comparativa e estatística, a influência da representação navegável e das características do terreno no desempenho e na qualidade da busca de quatro algoritmos clássicos: Dijkstra, A\*, Weighted A\* e Greedy Best-First Search. Os terrenos são gerados proceduralmente por ruído de Perlin e convertidos em quatro representações: grade 2.5D, grade voxelizada, grafo de vértices e grafo dual da malha. Em quatro testes, variam-se a escala, isto é, a resolução da grade sobre a qual o terreno é amostrado, e a lacunaridade, a persistência e o comprimento de onda do ruído, com 50 terrenos por nível, e registram-se o tempo de busca, o número de vértices expandidos, o pico da lista aberta e o custo relativo do caminho. Os dados são analisados por análise de variância em modelo _split-plot_, com testes de Tukey. O algoritmo Greedy Best-First Search é o mais rápido em todos os testes, mas produz caminhos entre 18% e 28% mais caros que os do algoritmo de Dijkstra. O algoritmo A\* expande menos vértices que o algoritmo de Dijkstra sem reduzir o tempo de busca, e o algoritmo Weighted A\* obtém caminhos cerca de 3% mais caros, com o maior pico da lista aberta. A grade 2.5D é a representação mais rápida em média entre os algoritmos, mas a ordem entre as representações muda conforme o algoritmo. Entre as características do terreno, a persistência tem o maior efeito, quadruplicando o tempo de busca entre os níveis extremos. Conclui-se que nenhuma combinação é a melhor em todos os critérios e que representação e algoritmo devem ser escolhidos em conjunto, conforme a prioridade da aplicação.
+    A busca de caminhos em terrenos tridimensionais depende tanto do algoritmo de busca quanto da representação navegável construída a partir da geometria do terreno, mas essas escolhas costumam ser avaliadas isoladamente. Este trabalho analisa, de forma comparativa e estatística, a influência da representação navegável e das características do terreno no desempenho e na qualidade da busca de quatro algoritmos clássicos: _Dijkstra_, _A\*_, _Weighted A\*_ e _Greedy Best-First Search_. Os terrenos são gerados proceduralmente por ruído de Perlin e convertidos em quatro representações: grade 2.5D, grade voxelizada, grafo de vértices e grafo dual da malha. Em quatro testes, variam-se a escala, isto é, a resolução da grade sobre a qual o terreno é amostrado, e a lacunaridade, a persistência e o comprimento de onda do ruído, com 50 terrenos por nível, e registram-se o tempo de busca, o número de vértices expandidos, o pico da lista aberta e o custo relativo do caminho. Os dados são analisados por análise de variância em modelo _split-plot_, com testes de Tukey. O algoritmo _Greedy Best-First Search_ é o mais rápido em todos os testes, mas produz caminhos entre 18% e 28% mais caros que os do algoritmo de _Dijkstra_. O algoritmo _A\*_ expande menos vértices que o algoritmo de _Dijkstra_ sem reduzir o tempo de busca, e o algoritmo _Weighted A\*_ obtém caminhos cerca de 3% mais caros, com o maior pico da lista aberta. A grade 2.5D é a representação mais rápida em média entre os algoritmos, mas a ordem entre as representações muda conforme o algoritmo. Entre as características do terreno, a persistência tem o maior efeito, quadruplicando o tempo de busca entre os níveis extremos. Conclui-se que nenhuma combinação é a melhor em todos os critérios e que representação e algoritmo devem ser escolhidos em conjunto, conforme a prioridade da aplicação.
   ],
   palavras_chave: ("Busca de caminhos", "Representações navegáveis", "Terrenos tridimensionais", "Ruído de Perlin", "Análise de variância"),
   abstract: [
-    Pathfinding on three-dimensional terrain depends on both the search algorithm and the navigable representation built from the terrain geometry, but these choices are usually evaluated in isolation. This work presents a comparative and statistical analysis of how the navigable representation and the terrain characteristics affect the performance and the path quality of four classical algorithms: Dijkstra, A\*, Weighted A\* and Greedy Best-First Search. Terrains are procedurally generated with Perlin noise and converted into four representations: a 2.5D grid, a voxelized grid, a vertex graph and the dual graph of the mesh. In four tests, the scale, that is, the resolution of the grid on which the terrain is sampled, and the lacunarity, persistence and wavelength of the noise are varied, with 50 terrains per level, and the search time, the number of expanded vertices, the peak size of the open list and the relative path cost are recorded. The data are analyzed by a split-plot analysis of variance, followed by Tukey tests. The Greedy Best-First Search algorithm is the fastest in every test, but its paths cost between 18% and 28% more than those of Dijkstra's algorithm. The A\* algorithm expands fewer vertices than Dijkstra's algorithm without reducing the search time, and the Weighted A\* algorithm finds paths about 3% more expensive, with the largest open list peak. The 2.5D grid is the fastest representation on average across the algorithms, but the ranking of the representations changes with the algorithm. Among the terrain characteristics, persistence has the largest effect, quadrupling the search time between the extreme levels. No combination is best on every criterion, and the representation and the algorithm should be chosen together, according to the priority of the application.
+    Pathfinding on three-dimensional terrain depends on both the search algorithm and the navigable representation built from the terrain geometry, but these choices are usually evaluated in isolation. This work presents a comparative and statistical analysis of how the navigable representation and the terrain characteristics affect the performance and the path quality of four classical algorithms: _Dijkstra_, _A\*_, _Weighted A\*_ and _Greedy Best-First Search_. Terrains are procedurally generated with Perlin noise and converted into four representations: a 2.5D grid, a voxelized grid, a vertex graph and the dual graph of the mesh. In four tests, the scale, that is, the resolution of the grid on which the terrain is sampled, and the lacunarity, persistence and wavelength of the noise are varied, with 50 terrains per level, and the search time, the number of expanded vertices, the peak size of the open list and the relative path cost are recorded. The data are analyzed by a split-plot analysis of variance, followed by Tukey tests. The _Greedy Best-First Search_ algorithm is the fastest in every test, but its paths cost between 18% and 28% more than those of _Dijkstra_'s algorithm. The _A\*_ algorithm expands fewer vertices than _Dijkstra_'s algorithm without reducing the search time, and the _Weighted A\*_ algorithm finds paths about 3% more expensive, with the largest open list peak. The 2.5D grid is the fastest representation on average across the algorithms, but the ranking of the representations changes with the algorithm. Among the terrain characteristics, persistence has the largest effect, quadrupling the search time between the extreme levels. No combination is best on every criterion, and the representation and the algorithm should be chosen together, according to the priority of the application.
   ],
   keywords: ("Pathfinding", "Navigable representations", "Three-dimensional terrain", "Perlin noise", "Analysis of variance"),
   
@@ -388,28 +388,82 @@
     #set text(style: "normal")
     @richbrian2019drivesafe
   ],
-  declaracao_ia: [
-    O autor declara que o assistente de inteligência artificial Claude Code foi utilizado como apoio na revisão textual e ortográfica, na redação de trechos a partir de dados e indicações fornecidos pelo autor e na formatação das tabelas deste trabalho. Também foi utilizado no desenvolvimento das funções de aquisição de dados, construídas sobre a base de software implementada pelo autor, e no tratamento estatístico dos dados. Todo o conteúdo gerado foi revisado pelo autor. A concepção do estudo, a implementação do software base, a execução dos experimentos e a análise científica são de inteira responsabilidade do autor.
-  ],
 
   lista_ilustracoes: true,
   lista_tabelas: true,
   lista_siglas: (
+    "2D": [Bidimensional],
+    "3D": [Tridimensional],
     "ANOVA": [Análise de variância],
     "API": [_Application Programming Interface_ (interface de programação de aplicações)],
     "CLI": [_Command-Line Interface_ (interface de linha de comando)],
     "CSV": [_Comma-Separated Values_ (valores separados por vírgula)],
     "EBO": [_Element Buffer Object_ (objeto de _buffer_ de índices)],
     "FPS": [_Frames Per Second_ (quadros por segundo)],
-    "GBFS": [Greedy Best-First Search],
+    "GBFS": [_Greedy Best-First Search_],
+    "GCC": [_GNU Compiler Collection_ (coleção de compiladores GNU)],
+    "GiB": [Gibibyte],
+    "GLFW": [_Graphics Library Framework_],
     "GLSL": [_OpenGL Shading Language_ (linguagem de sombreamento do OpenGL)],
     "GPU": [_Graphics Processing Unit_ (unidade de processamento gráfico)],
     "HSD": [_Honestly Significant Difference_ (diferença honestamente significativa)],
     "IFC": [Instituto Federal Catarinense],
+    "MC": [_Marching Cubes_],
+    "MEPEC": [Mostra de Ensino, Pesquisa, Extensão e Cidadania],
+    "MIT": [_Massachusetts Institute of Technology_],
     "MQ": [Quadrado médio],
+    "OpenGL": [_Open Graphics Library_ (biblioteca gráfica aberta)],
+    "PNG": [_Portable Network Graphics_ (gráficos portáteis de rede)],
+    "SQ": [Soma de quadrados],
+    "URL": [_Uniform Resource Locator_ (localizador uniforme de recursos)],
     "VAO": [_Vertex Array Object_ (objeto de arranjo de vértices)],
     "VBO": [_Vertex Buffer Object_ (objeto de _buffer_ de vértices)],
-    "WA*": [Weighted A\*],
+    "WA*": [_Weighted A\*_],
+  ),
+  lista_simbolos: (
+    ($G$, [Grafo]),
+    ($V$, [Conjunto de vértices de um grafo]),
+    ($A$, [Conjunto de arestas de um grafo]),
+    ($n$, [Número de vértices de um grafo; vértice avaliado na busca; tamanho de cada grupo no teste de Tukey]),
+    ($m$, [Número de arestas de um grafo]),
+    ($(u, v)$, [Aresta entre os vértices $u$ e $v$]),
+    ($c_(u,v)$, [Peso da aresta $(u, v)$]),
+    ($s$, [Vértice inicial da busca]),
+    ($t$, [Vértice objetivo da busca; peso de interpolação no ruído de Perlin]),
+    ($Q$, [Fila de prioridade mínima (lista aberta)]),
+    ($S$, [Conjunto de vértices com distância mínima já determinada]),
+    ($g_v, g(n)$, [Custo do caminho do vértice inicial até o vértice]),
+    ($p_v$, [Predecessor do vértice $v$ no caminho]),
+    ($h(n)$, [Heurística: custo estimado do vértice até o objetivo]),
+    ($f(n)$, [Função de avaliação da busca]),
+    ($w$, [Peso da heurística no algoritmo _Weighted A\*_]),
+    ($C^*$, [Custo do caminho ótimo]),
+    ($H$, [Altura máxima do terreno]),
+    ($v$, [Valor normalizado do mapa de altura]),
+    ($y$, [Altura (coordenada vertical)]),
+    ($e(i, j)$, [Altura armazenada na posição $(i, j)$ do mapa de altura]),
+    ($c$, [Canto de uma célula da grade de ruído]),
+    ($arrow(g)_c$, [Vetor de gradiente do canto $c$]),
+    ($arrow(d)_c$, [Vetor de distância do ponto ao canto $c$]),
+    ($s_c$, [Contribuição do canto $c$]),
+    ($phi(t)$, [Função de suavização]),
+    ($q_0, q_1$, [Valores interpolados]),
+    ($f, f_i$, [Frequência inicial; frequência da oitava $i$]),
+    ($a_0, a_i$, [Amplitude inicial; amplitude da oitava $i$]),
+    ($lambda$, [Comprimento de onda base do ruído]),
+    ($l$, [Lacunaridade]),
+    ($p$, [Persistência; valor-p]),
+    ($N$, [Número de oitavas]),
+    ($i$, [Índice da oitava]),
+    ($R(x, y)$, [Valor do ruído composto]),
+    ($F$, [Estatística $F$ da ANOVA]),
+    ($eta_p^2$, [Eta-quadrado parcial]),
+    ($epsilon$, [Fator de correção de Greenhouse e Geisser]),
+    ($k$, [Número de níveis ou de grupos]),
+    ($W$, [Estatística do teste de Shapiro e Wilk]),
+    ($q$, [Estatística da amplitude studentizada]),
+    ($nu$, [Graus de liberdade do quadrado médio dentro dos grupos]),
+    ($alpha$, [Nível de significância]),
   )
 )
 
@@ -454,17 +508,19 @@ Para responder à questão central, é necessário realizar uma análise detalha
   - a partir do mapa de altura, a grade de altura (2.5D) e a grade voxelizada;
   - a partir da malha poligonal, o grafo de vértices e o grafo dual;]
 + #text()[*metodologia experimental reprodutível:* os terrenos são gerados proceduralmente (ver @geracao_terrenos) a partir de parâmetros controlados (lacunaridade, persistência e comprimento de onda do ruído, além da escala, que define a resolução da grade) e semente registrada, e os resultados passam por análise estatística (análise de variância, ou ANOVA, e testes _post hoc_);]
-+ #text()[*implementação de código aberto:* foram desenvolvidos neste trabalho o gerador de terrenos, as quatro representações navegáveis, os algoritmos de busca instrumentados, os _scripts_ de coleta e de análise, a estrutura de grafo leve `lwGraph<T>` e o gerenciador de tarefas concorrente _TaskMaster_. Eles foram construídos sobre duas bibliotecas anteriores do autor: a biblioteca de grafos Graph @graph_lib e o motor gráfico IFCG @ifcg_lib, usado na visualização das malhas e dos caminhos.]
++ #text()[*implementação de código aberto:* foram desenvolvidos neste trabalho o gerador de terrenos, as quatro representações navegáveis, os algoritmos de busca instrumentados, os _scripts_ de coleta e de análise, a estrutura de grafo leve `lwGraph<T>` e o gerenciador de tarefas concorrente TaskMaster. Eles foram construídos sobre duas bibliotecas anteriores do autor: a biblioteca de grafos Graph @graph_lib e o motor gráfico IFCG @ifcg_lib, usado na visualização das malhas e dos caminhos.]
 
 == Objetivos
 
-O objetivo geral do estudo é analisar comparativa e estatisticamente o desempenho de algoritmos clássicos de _pathfinding_ em diferentes representações navegáveis de terrenos 3D. Os objetivos específicos são:
+O objetivo geral do estudo é analisar comparativa e estatisticamente o desempenho de algoritmos clássicos de busca de caminhos em diferentes representações navegáveis de terrenos 3D. Os objetivos específicos são:
 
-+ estender uma biblioteca de grafos com uma estrutura leve, voltada à busca em grafos grandes, e implementar os algoritmos Dijkstra, A\*, Weighted A\* e Greedy Best-First Search;
++ estender uma biblioteca de grafos com uma estrutura leve, voltada à busca em grafos grandes, e implementar os algoritmos _Dijkstra_, _A\*_, _Weighted A\*_ e _Greedy Best-First Search_;
 + desenvolver um gerador procedural de terrenos baseado em ruído de Perlin, parametrizado por lacunaridade, persistência e comprimento de onda, com resolução da grade (escala) ajustável;
 + construir quatro representações navegáveis a partir do terreno: grade de altura, grade voxelizada, grafo de vértices e grafo dual da malha;
 + desenvolver um ambiente 3D com execução concorrente para visualização das malhas e dos caminhos encontrados;
-+ automatizar a coleta de métricas e analisar estatisticamente os resultados obtidos.
++ automatizar a coleta de métricas e analisar estatisticamente os resultados obtidos;
++ quantificar o efeito do algoritmo, da representação e da interação entre eles em cada métrica de desempenho e de qualidade do caminho;
++ avaliar o efeito de cada parâmetro de geração do terreno (escala, lacunaridade, persistência e comprimento de onda) sobre essas métricas.
 
 = Fundamentação teórica
 
@@ -579,7 +635,7 @@ Grafos também podem ser ponderados (@fig_peso\(a\)), atribuindo valores numéri
 
 Ponderar a travessia entre vértices permite representar de forma mais precisa as características do ambiente, como a dificuldade de atravessar determinados terrenos ou a distância entre pontos. Como visto na @fig_peso, a atribuição de pesos às arestas pode influenciar diretamente a escolha do caminho mais eficiente ou mais curto.
 
-O custo de travessia de uma aresta pode representar diferentes aspectos, como distância física, tempo de viagem ou dificuldade de navegação. A escolha de atribuir pesos às arestas depende do contexto do problema e dos objetivos da estrutura. Alguns algoritmos de busca, como o de Dijkstra, exigem que os pesos sejam não negativos @cormen2009introduction.
+O custo de travessia de uma aresta pode representar diferentes aspectos, como distância física, tempo de viagem ou dificuldade de navegação. A escolha de atribuir pesos às arestas depende do contexto do problema e dos objetivos da estrutura. Alguns algoritmos de busca, como o de _Dijkstra_, exigem que os pesos sejam não negativos @cormen2009introduction.
 
 === Caminho
 
@@ -632,20 +688,20 @@ Como mostra a @fig_caminhos, há múltiplos caminhos possíveis entre dois vért
 
 Como é preciso encontrar caminhos mínimos, os algoritmos de busca são projetados para explorar o grafo de maneiras específicas, visando otimizar a descoberta de caminhos com base em critérios como custo, distância ou heurísticas.
 
-=== Dijkstra
+=== _Dijkstra_
 
-O algoritmo de Dijkstra, proposto por #cite(<dijkstra1959note>, form: "prose"), é um método clássico da busca de caminhos em grafos ponderados, considerando que todos os pesos das arestas são não negativos. Ele é capaz de encontrar, para cada vértice alcançável, um caminho mínimo a partir de um vértice inicial @rodacki_grafos. Esse processo gera uma árvore de caminhos mínimos tendo o vértice inicial como raiz.
+O algoritmo de _Dijkstra_, proposto por #cite(<dijkstra1959note>, form: "prose"), é um método clássico da busca de caminhos em grafos ponderados, considerando que todos os pesos das arestas são não negativos. Ele é capaz de encontrar, para cada vértice alcançável, um caminho mínimo a partir de um vértice inicial @rodacki_grafos. Esse processo gera uma árvore de caminhos mínimos tendo o vértice inicial como raiz.
 
-Na implementação do algoritmo de Dijkstra, é considerado o pseudocódigo apresentado por #cite(<rodacki_grafos>, form: "prose"). Neste capítulo, considera-se um grafo $G = (V, A)$ ponderado de pesos não negativos, em que $V$ é o conjunto de vértices, $A$ é o conjunto de arestas e $c_(u,v)$ é o peso da aresta $(u, v)$.
+Na implementação do algoritmo de _Dijkstra_, é considerado o pseudocódigo apresentado por #cite(<rodacki_grafos>, form: "prose"). Neste capítulo, considera-se um grafo $G = (V, A)$ ponderado de pesos não negativos, em que $V$ é o conjunto de vértices, $A$ é o conjunto de arestas e $c_(u,v)$ é o peso da aresta $(u, v)$.
 
 \
 #figure(
-  caption: [Pseudocódigo do algoritmo de Dijkstra.],
+  caption: [Pseudocódigo do algoritmo de _Dijkstra_.],
   supplement: "Figura",
 )[
   #v(-0.5em)
   #pseudocode-list[
-    Dijkstra$(G, c, s)$
+    _Dijkstra_$(G, c, s)$
     + para cada $v in V$ faça
       + $g_v arrow.l infinity$
       + $p_v arrow.l "nil"$
@@ -664,7 +720,7 @@ Na implementação do algoritmo de Dijkstra, é considerado o pseudocódigo apre
   Fonte: Adaptado de #cite(<rodacki_grafos>, form: "prose").
 ] <fig_dijkstra> \ #v(-1.5em)
 
-Na @fig_dijkstra, o algoritmo de Dijkstra inicializa a distância $g_v$ de todos os vértices a partir do vértice inicial $s$ como infinita, exceto para o vértice inicial, que tem distância zero para si mesmo. Em seguida são criadas duas estruturas de dados:
+Na @fig_dijkstra, o algoritmo de _Dijkstra_ inicializa a distância $g_v$ de todos os vértices a partir do vértice inicial $s$ como infinita, exceto para o vértice inicial, que tem distância zero para si mesmo. Em seguida são criadas duas estruturas de dados:
 + $Q$: uma fila de prioridade mínima (ou _min-PQ_, do inglês _Minimum Priority Queue_) que armazena os vértices ainda não processados ordenados pela menor distância conhecida, de modo que o vértice de menor distância seja sempre o primeiro a sair;
 + $S$: um conjunto que armazena os vértices cuja distância mínima já foi determinada.
 
@@ -680,12 +736,12 @@ Quando apenas o caminho entre dois vértices interessa, o algoritmo pode ser ada
 
 \
 #figure(
-  caption: [Pseudocódigo do algoritmo de Dijkstra ponto a ponto.],
+  caption: [Pseudocódigo do algoritmo de _Dijkstra_ ponto a ponto.],
   supplement: "Figura",
 )[
   #v(-0.5em)
   #pseudocode-list[
-    Dijkstra$(G, c, s, t)$
+    _Dijkstra_$(G, c, s, t)$
     + para cada $v in V$ faça
       + $g_v arrow.l infinity$
       + $p_v arrow.l "nil"$
@@ -712,7 +768,7 @@ Na @fig_dijkstra_pp, as diferenças em relação à @fig_dijkstra estão em negr
 
 Uma heurística é uma função $h(n)$ que estima o custo de um caminho entre um vértice $n$ e o objetivo, sem precisar percorrê-lo. Ela orienta a busca para os vértices mais promissores. Uma heurística é admissível quando nunca superestima o custo real até o objetivo @astar. Já a consistência exige que, para cada aresta, a estimativa do vértice de origem não exceda o custo da aresta somado à estimativa do vértice de destino @russell_norvig.
 
-Em algumas variantes, a heurística recebe um fator de ponderação $w$, e a função de avaliação passa a ser $f(n) = g(n) + w dot h(n)$, em que $g(n)$ é o custo acumulado desde o vértice inicial até $n$. Com $w = 0$, a heurística não influencia a escolha, e a busca se comporta como o algoritmo de Dijkstra. Valores maiores de $w$ tornam a busca mais orientada pela estimativa, o que pode reduzir o número de vértices explorados à custa da otimalidade do caminho @pohl1970heuristic.
+Em algumas variantes, a heurística recebe um fator de ponderação $w$, e a função de avaliação passa a ser $f(n) = g(n) + w dot h(n)$, em que $g(n)$ é o custo acumulado desde o vértice inicial até $n$. Com $w = 0$, a heurística não influencia a escolha, e a busca se comporta como o algoritmo de _Dijkstra_. Valores maiores de $w$ tornam a busca mais orientada pela estimativa, o que pode reduzir o número de vértices explorados à custa da otimalidade do caminho @pohl1970heuristic.
 
 A forma de calcular $h(n)$ depende do tipo de movimento permitido no espaço de busca. Em terrenos 3D, a estimativa mais comum é a distância euclidiana, que mede a distância em linha reta entre o vértice $n = (x_1, y_1, z_1)$ e o objetivo $t = (x_2, y_2, z_2)$:
 
@@ -733,23 +789,23 @@ A escolha da heurística depende de ela ser compatível com o custo das arestas.
 
 Como a heurística define a ordem de exploração, ela altera tanto o número de vértices visitados quanto a qualidade do caminho encontrado. Uma heurística admissível garante o caminho ótimo quando vértices já finalizados podem ser reabertos @astar. Quando não podem, como no pseudocódigo da @fig_astar, a garantia exige que a heurística seja consistente @russell_norvig. Já uma heurística que superestima o custo pode explorar menos vértices e, ainda assim, não encontrar o menor caminho.
 
-=== A\* <a_star>
+=== _A\*_ <a_star>
 
-O A\* é um algoritmo de busca que combina o custo acumulado com a estimativa do custo restante. Para cada vértice $n$, ele avalia
+O _A\*_ é um algoritmo de busca que combina o custo acumulado com a estimativa do custo restante. Para cada vértice $n$, ele avalia
 
 \
 $ f(n) = g(n) + h(n) $ <formula_astar> #v(1.5em)
 
-em que $g(n)$ é o custo do caminho desde o vértice inicial até $n$ e $h(n)$ é a heurística de $n$ até o objetivo. Como no algoritmo de Dijkstra, a busca usa uma fila de prioridade, mas ordena os vértices por $f(n)$, e não apenas por $g(n)$. Se a heurística for consistente, o caminho retornado tem o menor custo possível, mesmo sem reabrir vértices já finalizados @russell_norvig.
+em que $g(n)$ é o custo do caminho desde o vértice inicial até $n$ e $h(n)$ é a heurística de $n$ até o objetivo. Como no algoritmo de _Dijkstra_, a busca usa uma fila de prioridade, mas ordena os vértices por $f(n)$, e não apenas por $g(n)$. Se a heurística for consistente, o caminho retornado tem o menor custo possível, mesmo sem reabrir vértices já finalizados @russell_norvig.
 
 \
 #figure(
-  caption: [Pseudocódigo do algoritmo A\*.],
+  caption: [Pseudocódigo do algoritmo _A\*_.],
   supplement: "Figura",
 )[
   #v(-0.5em)
   #pseudocode-list[
-    A\*$(G, c, s, t, h)$
+    _A\*_$(G, c, s, t, h)$
     + para cada $v in V$ faça
       + $g_v arrow.l infinity$
       + $p_v arrow.l "nil"$
@@ -771,29 +827,29 @@ em que $g(n)$ é o custo do caminho desde o vértice inicial até $n$ e $h(n)$ �
   Fonte: Elaborado pelo autor, com base em #cite(<rodacki_grafos>, form: "prose") e Hart, Nilsson e Raphael (#cite(<astar>, form: "year")).
 ] <fig_astar> \ #v(-1.5em)
 
-Na @fig_astar, as diferenças em relação ao algoritmo de Dijkstra estão em negrito. A inicialização das distâncias é igual à do algoritmo de Dijkstra, mas a fila $Q$ começa apenas com o vértice inicial $s$, pois a busca só precisa explorar a fronteira a partir dele.
+Na @fig_astar, as diferenças em relação ao algoritmo de _Dijkstra_ estão em negrito. A inicialização das distâncias é igual à do algoritmo de _Dijkstra_, mas a fila $Q$ começa apenas com o vértice inicial $s$, pois a busca só precisa explorar a fronteira a partir dele.
 
-A principal diferença está na escolha do vértice a ser expandido. Enquanto o algoritmo de Dijkstra remove de $Q$ o vértice de menor distância, o algoritmo A\* remove o vértice de menor $f(u)$. Quando $h(n) = 0$ para todo $n$, as duas escolhas coincidem, e o algoritmo de Dijkstra passa a ser um caso particular do algoritmo A\*.
+A principal diferença está na escolha do vértice a ser expandido. Enquanto o algoritmo de _Dijkstra_ remove de $Q$ o vértice de menor distância, o algoritmo _A\*_ remove o vértice de menor $f(u)$. Quando $h(n) = 0$ para todo $n$, as duas escolhas coincidem, e o algoritmo de _Dijkstra_ passa a ser um caso particular do algoritmo _A\*_.
 
 Outra diferença é o critério de parada. O algoritmo termina quando o vértice removido é o objetivo $t$, e não quando $Q$ esvazia. Essa parada antecipada pode reduzir o número de vértices explorados. Vértices já finalizados em $S$ não são mais atualizados, e um vértice entra em $Q$ na primeira vez que é alcançado.
 
-=== Weighted A\* <weighted_a_star>
+=== _Weighted A\*_ <weighted_a_star>
 
-O algoritmo Weighted A\* é uma variante do algoritmo A\* em que a heurística é multiplicada por um fator de ponderação $w$. A função de avaliação passa a ser:
+O algoritmo _Weighted A\*_ é uma variante do algoritmo _A\*_ em que a heurística é multiplicada por um fator de ponderação $w$. A função de avaliação passa a ser:
 
 \
 $ f(n) = g(n) + w dot h(n) $ <formula_weighted_astar> \
 
-Com $w = 1$, a busca coincide com a do algoritmo A\*. Com $w = 0$, a heurística deixa de influenciar a escolha e o algoritmo se comporta como o de Dijkstra. Para $w > 1$, a estimativa passa a pesar mais na escolha, o que tende a reduzir o número de vértices explorados. Em contrapartida, o caminho encontrado pode não ser o de menor custo @pohl1970heuristic.
+Com $w = 1$, a busca coincide com a do algoritmo _A\*_. Com $w = 0$, a heurística deixa de influenciar a escolha e o algoritmo se comporta como o de _Dijkstra_. Para $w > 1$, a estimativa passa a pesar mais na escolha, o que tende a reduzir o número de vértices explorados. Em contrapartida, o caminho encontrado pode não ser o de menor custo @pohl1970heuristic.
 
 \
 #figure(
-  caption: [Pseudocódigo do algoritmo Weighted A\*.],
+  caption: [Pseudocódigo do algoritmo _Weighted A\*_.],
   supplement: "Figura",
 )[
   #v(-0.5em)
   #pseudocode-list[
-    Weighted A\*$(G, c, s, t, h, w)$
+    _Weighted A\*_$(G, c, s, t, h, w)$
     + para cada $v in V$ faça
       + $g_v arrow.l infinity$
       + $p_v arrow.l "nil"$
@@ -815,27 +871,27 @@ Com $w = 1$, a busca coincide com a do algoritmo A\*. Com $w = 0$, a heurística
   Fonte: Elaborado pelo autor, com base em #cite(<rodacki_grafos>, form: "prose") e Hart, Nilsson e Raphael (#cite(<astar>, form: "year")).
 ] <fig_weighted_astar> \ #v(-1.5em)
 
-Na @fig_weighted_astar, as diferenças em relação ao algoritmo de Dijkstra estão em negrito, e são as mesmas do algoritmo A\*, acrescidas do fator $w$ na seleção do vértice. Como a estrutura do pseudocódigo é a mesma, a única mudança de comportamento vem da função de avaliação, e por isso o restante da explicação do algoritmo A\* se aplica aqui.
+Na @fig_weighted_astar, as diferenças em relação ao algoritmo de _Dijkstra_ estão em negrito, e são as mesmas do algoritmo _A\*_, acrescidas do fator $w$ na seleção do vértice. Como a estrutura do pseudocódigo é a mesma, a única mudança de comportamento vem da função de avaliação, e por isso o restante da explicação do algoritmo _A\*_ se aplica aqui.
 
 O valor de $w$ define o equilíbrio entre velocidade e otimalidade. Quando a heurística é admissível, o custo do caminho encontrado não excede $w$ vezes o custo ótimo $C^*$ @pohl1970heuristic. Valores próximos de 1, portanto, limitam a perda de qualidade, mas não garantem o caminho ótimo. Valores maiores fazem a busca se aproximar do comportamento de uma busca gulosa, que é o caso tratado a seguir.
 
-=== Greedy Best-First Search <gbfs>
+=== _Greedy Best-First Search_ <gbfs>
 
-O algoritmo Greedy Best-First Search ordena os vértices apenas pela heurística, sem considerar o custo acumulado até eles @russell_norvig. Assim, a função de avaliação é:
+O algoritmo _Greedy Best-First Search_ ordena os vértices apenas pela heurística, sem considerar o custo acumulado até eles @russell_norvig. Assim, a função de avaliação é:
 
 \
 $ f(n) = h(n) $ <formula_gbfs> \
 
-Essa escolha torna a busca rápida, porque ela tende a seguir diretamente na direção do objetivo. Em contrapartida, como o custo acumulado é ignorado, o caminho encontrado pode ser longo e não é garantidamente o de menor custo. Esse algoritmo corresponde ao caso em que o peso da heurística tende ao infinito no algoritmo Weighted A\*.
+Essa escolha torna a busca rápida, porque ela tende a seguir diretamente na direção do objetivo. Em contrapartida, como o custo acumulado é ignorado, o caminho encontrado pode ser longo e não é garantidamente o de menor custo. Esse algoritmo corresponde ao caso em que o peso da heurística tende ao infinito no algoritmo _Weighted A\*_.
 
 \
 #figure(
-  caption: [Pseudocódigo do algoritmo Greedy Best-First Search.],
+  caption: [Pseudocódigo do algoritmo _Greedy Best-First Search_.],
   supplement: "Figura",
 )[
   #v(-0.5em)
   #pseudocode-list[
-    Greedy Best-First Search$(G, s, t, h)$
+    _Greedy Best-First Search_$(G, s, t, h)$
     + para cada $v in V$ faça
       + *$p_v arrow.l "nil"$*
     + *$Q arrow.l {s}$*
@@ -854,7 +910,7 @@ Essa escolha torna a busca rápida, porque ela tende a seguir diretamente na dir
   Fonte: Elaborado pelo autor, com base em #cite(<rodacki_grafos>, form: "prose") e Hart, Nilsson e Raphael (#cite(<astar>, form: "year")).
 ] <fig_gbfs> \ #v(-1.5em)
 
-Na @fig_gbfs, as diferenças em relação ao algoritmo de Dijkstra estão em negrito. Não há $g_v$ nem relaxação: a fila é ordenada apenas por $h(u)$, e cada vértice é inserido uma única vez, na primeira vez em que é descoberto. Por isso, a inicialização não precisa das distâncias, e a condição de atualização depende apenas de o vértice já ter sido visitado ou estar na fila.
+Na @fig_gbfs, as diferenças em relação ao algoritmo de _Dijkstra_ estão em negrito. Não há $g_v$ nem relaxação: a fila é ordenada apenas por $h(u)$, e cada vértice é inserido uma única vez, na primeira vez em que é descoberto. Por isso, a inicialização não precisa das distâncias, e a condição de atualização depende apenas de o vértice já ter sido visitado ou estar na fila.
 
 == Geração procedural de terrenos <geracao_terrenos>
 
@@ -882,18 +938,7 @@ em que $e(i, j)$ é a altura armazenada naquele ponto. Dessa forma, o plano hori
 
 Assim, um pixel totalmente preto ($v = 0$) resultará na altura mínima, enquanto um pixel totalmente branco ($v = 1$) atingirá a altura máxima estipulada ($H$), permitindo um controle preciso sobre a amplitude do relevo gerado.
 
-Por fim, são criadas faces conectando cada vértice com seus vizinhos diretos, formando uma malha de triângulos que representa a superfície do terreno. Essa malha pode então ser utilizada como cenário de teste para os algoritmos de _pathfinding_, permitindo avaliar seu desempenho em ambientes tridimensionais complexos. Neste trabalho, porém, a malha usada pelos grafos de vértices e dual não é obtida dessa forma, e sim pela extração de superfície de um volume de _voxels_ (ver @voxels).
-
-\
-#figure(
-  caption: [Malha extraída por Marching Cubes a partir de um mapa de altura.],
-  supplement: "Figura",
-)[
-  #image("./images/heightmap_to_mesh.png", width: 100%)
-  #v(0.5em)
-  #text(size: 10pt)[Fonte: Elaborado pelo autor.]
-  \ #text(size: 10pt)[Nota: mapa de altura de 64 × 64 px, altura máxima $H = 64$, semente 1751774298, 6 oitavas, lacunaridade 2, persistência 0,5, amplitude 2, células de 250 px na primeira oitava.]
-] <fig_heightmap_mesh> \ #v(-1.5em)
+Por fim, são criadas faces conectando cada vértice com seus vizinhos diretos, formando uma malha de triângulos que representa a superfície do terreno. Essa malha pode então ser utilizada como cenário de teste para os algoritmos de busca de caminhos, permitindo avaliar seu desempenho em ambientes tridimensionais complexos. Neste trabalho, porém, a malha usada pelos grafos de vértices e dual não é obtida dessa forma, e sim pela extração de superfície de um volume de _voxels_ (ver @voxels).
 
 A criação de mapas de altura pode ser feita a partir de imagens reais, como fotografias aéreas ou imagens de satélite, ou gerada proceduralmente por algoritmos de ruído, como o ruído de Perlin (@perlin). 
 
@@ -930,7 +975,7 @@ Esses valores $s_c$ são as contribuições de cada canto. O tamanho da célula 
 
 ==== Função de suavização <sec_interpolacao>
 
-As contribuições dos cantos são combinadas por interpolação, dentro da própria célula. A interpolação linear simples produz transições com mudança abrupta de inclinação nas bordas da célula, o que se torna visível no terreno. Para evitar isso, o peso de interpolação $t$ é substituído por uma função de suavização $phi(t)$. A proposta original de Perlin utiliza uma curva cúbica, e versões posteriores empregam a curva quíntica:
+As contribuições dos cantos são combinadas por interpolação, dentro da própria célula. A interpolação linear simples produz transições com mudança abrupta de inclinação nas bordas da célula, o que se torna visível no terreno. Para evitar isso, o peso de interpolação $t$ é substituído por uma função de suavização $phi(t)$. A proposta original de Perlin utiliza uma curva cúbica @perlin1985image, e uma versão posterior, do mesmo autor, emprega a curva quíntica @perlin2002improving:
 
 \
 $ phi(t) = 6t^5 - 15t^4 + 10t^3 $ <formula_suavizacao> #v(1.5em)
@@ -978,7 +1023,7 @@ Os parâmetros $f$, $a_0$, $l$, $p$ e $N$ controlam o resultado final de maneira
   \ #text(size: 10pt)[Nota: 500 × 500 px, semente 42, lacunaridade 2, persistência 0,5, células de 250 px na primeira oitava.]
 ] <fig_oitavas_individuais> \ #v(-1.5em)
 
-A frequência inicial $f$ define a escala do ruído na primeira oitava. Quando $f$ aumenta, o padrão se repete em intervalos menores, e uma mesma área apresenta mais elevações e depressões. Como a frequência de todas as oitavas é proporcional a $f$, a escala de todo o terreno muda, e não apenas um detalhe. A @fig_frequencia compara ruídos com frequência baixa e alta, mantendo os demais parâmetros.
+A frequência inicial $f$ define a escala do ruído na primeira oitava. Ela pode ser expressa pelo seu inverso, o comprimento de onda base $lambda = 1/f$, que corresponde ao tamanho da célula da grade de gradientes na primeira oitava, medido em pixels do mapa de altura. Quando $f$ aumenta, o padrão se repete em intervalos menores, e uma mesma área apresenta mais elevações e depressões. Como a frequência de todas as oitavas é proporcional a $f$, a escala de todo o terreno muda, e não apenas um detalhe. A @fig_frequencia compara ruídos com frequência baixa e alta, mantendo os demais parâmetros.
 
 \
 #figure(
@@ -1062,25 +1107,36 @@ Valores comumente usados são próximos de 2 para a lacunaridade e de 0,5 para a
 
 Esta seção descreve formas de representar a geometria visual de terrenos em um ambiente 3D. Cada técnica define como o volume ou a superfície do terreno é armazenado, e essa escolha determina quais formas podem ser descritas.
 
-=== Voxels <voxels>
+=== _Voxels_ <voxels>
 
 O _voxel_ é a unidade cúbica que divide o espaço tridimensional em uma grade regular, de modo análogo ao pixel em imagens bidimensionais. Em uma representação volumétrica de terreno, cada _voxel_ pode indicar se a posição correspondente está preenchida por material ou vazia. Essa abordagem descreve cavidades e estruturas sobrepostas, que um mapa de altura não armazena, já que ele guarda apenas uma altura para cada posição horizontal. Neste trabalho, porém, o volume é obtido a partir do próprio mapa de altura: cada coluna é preenchida até a sua altura, arredondada para um número inteiro de _voxels_. Por isso, o volume não contém cavidades nem estruturas sobrepostas, e essa capacidade da representação volumétrica não é explorada.
 
-=== Marching Cubes
+=== _Marching Cubes_
 
-A extração de uma superfície a partir de um campo volumétrico pode ser feita pelo algoritmo de Marching Cubes, proposto por Lorensen e Cline (#cite(<lorensen_cline_marching_cubes>, form: "year")). Para cada célula do volume, o algoritmo compara os valores dos oito cantos com um limiar, classifica cada canto como acima ou abaixo dele e gera os triângulos correspondentes à configuração resultante. Como essa classificação produz 256 configurações possíveis, o algoritmo usa tabelas de casos para determinar os triângulos de cada uma.
+A extração de uma superfície a partir de um campo volumétrico pode ser feita pelo algoritmo de _Marching Cubes_, proposto por Lorensen e Cline (#cite(<lorensen_cline_marching_cubes>, form: "year")). Para cada célula do volume, o algoritmo compara os valores dos oito cantos com um limiar, classifica cada canto como acima ou abaixo dele e gera os triângulos correspondentes à configuração resultante. Como essa classificação produz 256 configurações possíveis, o algoritmo usa tabelas de casos para determinar os triângulos de cada uma.
 
-O Transvoxel, apresentado por #cite(<lengyel_transvoxel>, form: "prose"), estende essa abordagem a terrenos baseados em _voxels_ em tempo real. Ele acrescenta tabelas de casos para células de transição entre níveis de detalhe distintos, o que evita rachaduras na superfície nas fronteiras entre blocos de resoluções diferentes. Neste trabalho, o volume é extraído em uma única resolução, e por isso são usadas apenas as tabelas de células regulares do Transvoxel, que correspondem aos casos do Marching Cubes. As células de transição não são utilizadas.
+O _Transvoxel_, apresentado por #cite(<lengyel_transvoxel>, form: "prose"), estende essa abordagem a terrenos baseados em _voxels_ em tempo real. Ele acrescenta tabelas de casos para células de transição entre níveis de detalhe distintos, o que evita rachaduras na superfície nas fronteiras entre blocos de resoluções diferentes. Neste trabalho, o volume é extraído em uma única resolução, e por isso são usadas apenas as tabelas de células regulares do _Transvoxel_, que correspondem aos casos do _Marching Cubes_. As células de transição não são utilizadas.
 
-Como exemplo, a malha da @fig_heightmap_mesh foi extraída com o Marching Cubes a partir de um volume construído como descrito na @voxels.
+Como exemplo, a malha da @fig_heightmap_mesh foi extraída com o _Marching Cubes_ a partir de um volume construído como descrito na @voxels.
+
+\
+#figure(
+  caption: [Malha extraída por _Marching Cubes_ a partir de um mapa de altura.],
+  supplement: "Figura",
+)[
+  #image("./images/heightmap_to_mesh.png", width: 100%)
+  #v(0.5em)
+  #text(size: 10pt)[Fonte: Elaborado pelo autor.]
+  \ #text(size: 10pt)[Nota: mapa de altura de 64 × 64 px, altura máxima $H = 64$, semente 1751774298, 6 oitavas, lacunaridade 2, persistência 0,5, amplitude 2, células de 250 px na primeira oitava.]
+] <fig_heightmap_mesh> \ #v(-1.5em)
 
 == Representações navegáveis de terrenos <representacoes_navegaveis>
 
-A busca de caminhos depende de uma estrutura que represente as regiões por onde um agente pode se deslocar. Essa estrutura é uma representação navegável, em geral um grafo $G = (V, A)$ (ver @grafos), obtido a partir da geometria do terreno. Seus vértices correspondem a posições ou regiões transitáveis, e suas arestas indicam a passagem entre elas. Diferentes representações partem do mesmo terreno, mas produzem grafos com quantidades distintas de vértices e arestas. Conforme Algfoor, Sunar e Kolivand (#cite(<algfoor_pathfinding_survey>, form: "year")), o _pathfinding_ pode ser dividido em duas etapas: a geração do grafo e o algoritmo de busca.
+A busca de caminhos depende de uma estrutura que represente as regiões por onde um agente pode se deslocar. Essa estrutura é uma representação navegável, em geral um grafo $G = (V, A)$ (ver @grafos), obtido a partir da geometria do terreno. Seus vértices correspondem a posições ou regiões transitáveis, e suas arestas indicam a passagem entre elas. Diferentes representações partem do mesmo terreno, mas produzem grafos com quantidades distintas de vértices e arestas. Conforme Algfoor, Sunar e Kolivand (#cite(<algfoor_pathfinding_survey>, form: "year")), a busca de caminhos pode ser dividida em duas etapas: a geração do grafo e o algoritmo de busca.
 
 === Grade 2.5D
 
-A grade 2.5D é uma matriz bidimensional de alturas, em que cada célula corresponde a uma posição do plano horizontal e armazena um único valor de altura. Como grafo, ela corresponde ao mapa de altura (ver @heightmap): cada célula é um vértice, ligado às células vizinhas @sturtevant_grid_benchmarks. Neste trabalho, todas as ligações entre vizinhos são mantidas, e a diferença de altura entre as células afeta apenas o peso das arestas. Por armazenar uma altura por posição, a grade descreve a superfície do terreno, mas não representa cavidades nem estruturas sobrepostas. A @fig_grade_25d mostra essa representação sobre um terreno gerado por ruído de Perlin.
+A grade 2.5D é uma matriz bidimensional de alturas, em que cada célula corresponde a uma posição do plano horizontal e armazena um único valor de altura. Como grafo, ela corresponde ao mapa de altura (ver @heightmap): cada célula é um vértice, ligado às células vizinhas @sturtevant_grid_benchmarks. Neste trabalho, cada vértice é ligado aos vizinhos nas oito direções do plano horizontal, incluindo as diagonais, todas as ligações entre vizinhos são mantidas, e a diferença de altura entre as células afeta apenas o peso das arestas. Por armazenar uma altura por posição, a grade descreve a superfície do terreno, mas não representa cavidades nem estruturas sobrepostas. A @fig_grade_25d mostra essa representação sobre um terreno gerado por ruído de Perlin.
 
 \
 #figure(
@@ -1091,12 +1147,12 @@ A grade 2.5D é uma matriz bidimensional de alturas, em que cada célula corresp
   #image("images/2_5d.png", width: 15cm)
   #v(.5em)
  Fonte: Elaborado pelo autor. \
- Nota: mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
+ Nota: exemplo ilustrativo, com parâmetros diferentes dos usados nos experimentos; mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
 ] <fig_grade_25d> \ #v(-1.5em)
 
 === Grade voxelizada
 
-A grade voxelizada é uma grade 2.5D em que a altura de cada coluna é arredondada para um número inteiro de _voxels_ (ver @voxels). Cada coluna do mapa de altura corresponde a um vértice, posicionado no topo da coluna, e as arestas ligam apenas as colunas vizinhas nas quatro direções do plano horizontal. As diferenças em relação à grade 2.5D são a altura discretizada e a vizinhança de quatro direções. A @fig_grade_voxelizada mostra essa representação sobre o mesmo terreno da @fig_grade_25d.
+A grade voxelizada é uma grade 2.5D em que a altura de cada coluna é arredondada para um número inteiro de _voxels_ (ver @voxels). Cada coluna do mapa de altura corresponde a um vértice, posicionado no topo da coluna, e as arestas ligam apenas as colunas vizinhas nas quatro direções do plano horizontal. As diferenças em relação à grade 2.5D são a altura discretizada e a vizinhança de quatro direções. Ambas decorrem da construção por _voxels_: como cada coluna ocupa um número inteiro de blocos cúbicos, a altura só assume valores inteiros, e a passagem entre colunas ocorre pelas faces compartilhadas entre blocos vizinhos, o que exclui as diagonais. A @fig_grade_voxelizada mostra essa representação sobre o mesmo terreno da @fig_grade_25d.
 
 \
 #figure(
@@ -1107,7 +1163,7 @@ A grade voxelizada é uma grade 2.5D em que a altura de cada coluna é arredonda
   #image("images/voxel.png", width: 15cm)
   #v(.5em)
  Fonte: Elaborado pelo autor. \
- Nota: mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
+ Nota: exemplo ilustrativo, com parâmetros diferentes dos usados nos experimentos; mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
 ] <fig_grade_voxelizada> \ #v(-1.5em)
 
 === Grafo de vértices
@@ -1123,7 +1179,7 @@ No grafo de vértices, cada vértice da malha poligonal do terreno dá origem a 
   #image("images/vertex.png", width: 15cm)
   #v(.5em)
  Fonte: Elaborado pelo autor. \
- Nota: mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
+ Nota: exemplo ilustrativo, com parâmetros diferentes dos usados nos experimentos; mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
 ] <fig_grafo_vertices> \ #v(-1.5em)
 
 === Grafo dual
@@ -1139,7 +1195,7 @@ No grafo dual, cada polígono da malha corresponde a um vértice, que representa
   #image("images/dual.png", width: 15cm)
   #v(.5em)
  Fonte: Elaborado pelo autor. \
- Nota: mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
+ Nota: exemplo ilustrativo, com parâmetros diferentes dos usados nos experimentos; mapa de altura de 20 × 20 px, altura máxima $H = 14$, semente 42, 2 oitavas, lacunaridade 2, persistência 0,5, células de 16,7 px na primeira oitava.
 ] <fig_grafo_dual> \ #v(-1.5em)
 
 == Avaliação de desempenho e estatísticas <avaliacao>
@@ -1159,11 +1215,11 @@ Valores grandes de $F$ indicam que a variação entre os grupos é grande em rel
 
 Quando o experimento combina fatores aplicados a unidades experimentais diferentes e fatores medidos repetidamente sobre a mesma unidade, a ANOVA é organizada em um modelo de parcelas subdivididas (_split-plot_). Os efeitos dos fatores entre unidades são testados contra a variação entre as unidades. Os efeitos dos fatores dentro da unidade são testados contra a sua interação com a unidade, já que as medidas de uma mesma unidade não são independentes @montgomery2013design.
 
-Os testes dentro da unidade pressupõem esfericidade, isto é, variâncias iguais para as diferenças entre todos os pares de níveis do fator. Quando essa condição não vale, o teste $F$ rejeita a hipótese nula com frequência maior que o nível de significância adotado. A correção de #cite(<greenhouse1959methods>, form: "prose") multiplica os graus de liberdade do numerador e do denominador por um fator $epsilon$, estimado a partir dos dados, com $1/(k - 1) <= epsilon <= 1$, em que $k$ é o número de níveis do fator. Com $epsilon = 1$, não há correção.
+Os testes dentro da unidade pressupõem esfericidade, isto é, variâncias iguais para as diferenças entre todos os pares de níveis do fator. Quando essa condição não vale, o teste $F$ rejeita a hipótese nula com frequência maior que o nível de significância adotado. A correção de Greenhouse e Geisser (#cite(<greenhouse1959methods>, form: "year")) multiplica os graus de liberdade do numerador e do denominador por um fator $epsilon$, estimado a partir dos dados, com $1/(k - 1) <= epsilon <= 1$, em que $k$ é o número de níveis do fator. Com $epsilon = 1$, não há correção.
 
 === Normalidade e transformação logarítmica <normalidade>
 
-O pressuposto de normalidade dos resíduos pode ser verificado pelo teste de #cite(<shapiro1965analysis>, form: "prose"), cuja hipótese nula é a de que a amostra provém de uma distribuição normal. A estatística $W$ varia entre 0 e 1 e se aproxima de 1 quanto mais a amostra se aproxima dessa distribuição.
+O pressuposto de normalidade dos resíduos pode ser verificado pelo teste de Shapiro e Wilk (#cite(<shapiro1965analysis>, form: "year")), cuja hipótese nula é a de que a amostra provém de uma distribuição normal. A estatística $W$ varia entre 0 e 1 e se aproxima de 1 quanto mais a amostra se aproxima dessa distribuição.
 
 Quando a variância de uma variável cresce com a sua média, como ocorre com tempos e contagens, a transformação logarítmica da variável resposta tende a estabilizar a variância e a aproximar os resíduos da normalidade @montgomery2013design. Na escala logarítmica, diferenças entre médias correspondem a razões entre médias geométricas na escala original.
 
@@ -1189,19 +1245,19 @@ em que $q$ é a estatística da amplitude studentizada, $k$ é o número de grup
 
 == Trabalhos relacionados
 
-Esta seção apresenta dois estudos que avaliam o desempenho de algoritmos de _pathfinding_ e indica em que este trabalho difere de cada um.
+Os estudos desta seção foram selecionados por meio de buscas no Google Scholar por trabalhos que comparam o desempenho de algoritmos clássicos de busca, priorizando estudos recentes, publicados nos últimos dez anos. A busca não seguiu um protocolo de revisão sistemática, e por isso a seleção não é exaustiva. Esta seção apresenta dois estudos que avaliam o desempenho de algoritmos de busca de caminhos e indica em que este trabalho difere de cada um.
 
 === Dang (2025)
 
-#cite(<dang2025adapting>, form: "prose") avalia os algoritmos Dijkstra e A\*, adaptados a ambientes tridimensionais. As métricas são o tempo de execução e o consumo de memória. O ambiente de teste é estruturado em _voxels_ (ver @voxels), de modo que o espaço de busca é uma grade de blocos cúbicos uniformes.
+#cite(<dang2025adapting>, form: "prose") avalia os algoritmos _Dijkstra_ e _A\*_, adaptados a ambientes tridimensionais. As métricas são o tempo de execução e o consumo de memória. O ambiente de teste é estruturado em _voxels_ (ver @voxels), de modo que o espaço de busca é uma grade de blocos cúbicos uniformes.
 
-Este trabalho difere em dois pontos. O primeiro é a representação: o mesmo terreno, gerado por ruído de Perlin, é convertido em quatro grafos, e a grade voxelizada é apenas um deles (ver @representacoes_navegaveis). O segundo é o conjunto de algoritmos, que inclui os algoritmos Weighted A\* e Greedy Best-First Search, além dos algoritmos de Dijkstra e A\*.
+Este trabalho difere em dois pontos. O primeiro é a representação: o mesmo terreno, gerado por ruído de Perlin, é convertido em quatro grafos, e a grade voxelizada é apenas um deles (ver @representacoes_navegaveis). O segundo é o conjunto de algoritmos, que inclui os algoritmos _Weighted A\*_ e _Greedy Best-First Search_, além dos algoritmos de _Dijkstra_ e _A\*_.
 
 === Kapi, Sunar e Algfoor (2022)
 
-Kapi, Sunar e Algfoor (#cite(<Kapi2022>, form: "year")) comparam algoritmos de busca em mapas de grade, entre eles A\*, Jump Point Search e Theta\* @nash2007thetastar, pelo tempo de execução e pelo número de vértices expandidos. Os experimentos são restritos a grades bidimensionais planas.
+Kapi, Sunar e Algfoor (#cite(<Kapi2022>, form: "year")) comparam algoritmos de busca em mapas de grade, entre eles _A\*_, _Jump Point Search_ e _Theta\*_ @nash2007thetastar, pelo tempo de execução e pelo número de vértices expandidos. Os experimentos são restritos a grades bidimensionais planas.
 
-Em relação a esse estudo, este trabalho considera a terceira dimensão: a altura do terreno entra no peso das arestas e na heurística, que é a distância euclidiana tridimensional. Em contrapartida, Jump Point Search e Theta\* não são avaliados aqui.
+Em relação a esse estudo, este trabalho considera a terceira dimensão: a altura do terreno entra no peso das arestas e na heurística, que é a distância euclidiana tridimensional. Em contrapartida, _Jump Point Search_ e _Theta\*_ não são avaliados aqui.
 
 === Comparação com os trabalhos relacionados
 
@@ -1218,7 +1274,7 @@ A @tab_matriz_diferenca resume as diferenças entre este trabalho e os dois estu
     [*Critério*], [*Este trabalho*], [*Dang (2025)*], [*Kapi, Sunar e Algfoor (2022)*],
     [Espaço de busca], [Terrenos 3D gerados por ruído de Perlin], [Ambientes 3D em _voxels_], [Grades 2D planas],
     [Representações], [Grade 2.5D, grade voxelizada, grafo de vértices e grafo dual], [Grade de _voxels_], [Grade 2D],
-    [Algoritmos], [Dijkstra, A\*, Weighted A\* e Greedy Best-First Search], [Dijkstra e A\*], [A\*, Jump Point Search e Theta\*],
+    [Algoritmos], [_Dijkstra_, _A\*_, _Weighted A\*_ e _Greedy Best-First Search_], [_Dijkstra_ e _A\*_], [_A\*_, _Jump Point Search_ e _Theta\*_],
     [Métricas], [Tempo de busca, vértices expandidos, pico da lista aberta e custo relativo], [Tempo de execução e consumo de memória], [Tempo de execução e vértices expandidos],
   )
   #v(.5em)
@@ -1227,15 +1283,15 @@ A @tab_matriz_diferenca resume as diferenças entre este trabalho e os dois estu
 
 = Implementação <implementacao>
 
-Este capítulo descreve o software desenvolvido para os experimentos. Inicialmente, apresenta-se o _pipeline_ que liga a geração do terreno à coleta das métricas. Em seguida, descrevem-se o motor gráfico IFCG e seu visualizador, a estrutura de grafo `lwGraph`, os algoritmos de busca, o gerador de terrenos, as fábricas das representações navegáveis e a instrumentação usada na coleta.
+Este capítulo descreve o software desenvolvido para os experimentos. Inicialmente, apresenta-se o fluxo experimental que liga a geração do terreno à coleta das métricas. Em seguida, descrevem-se o motor gráfico IFCG e seu visualizador, a estrutura de grafo `lwGraph`, os algoritmos de busca, o gerador de terrenos, as fábricas das representações navegáveis e a instrumentação usada na coleta.
 
-== Pipeline
+== Fluxo experimental
 
 Cada execução do experimento segue a mesma sequência de etapas. A partir de uma semente, gera-se um mapa de altura por ruído de Perlin (ver @perlin). Quando o modelo de representação exige geometria, o mapa é convertido em um volume de _voxels_, com cada coluna preenchida até a sua altura arredondada, e esse volume é convertido em uma malha triangular por extração de superfície. Em seguida, o modelo constrói o grafo navegável, os pares de consulta são associados aos vértices mais próximos do grafo, e os algoritmos de busca são executados sobre ele. As métricas de cada execução são registradas e, ao final, analisadas estatisticamente (ver @avaliacao). A @fig_pipeline resume essas etapas.
 
 \
 #figure(
-  caption: [Etapas do _pipeline_ experimental.],
+  caption: [Etapas do fluxo experimental.],
   supplement: "Figura",
 )[
   #v(1.5em)
@@ -1285,15 +1341,15 @@ Em cada iteração, as tarefas pendentes destinadas à _thread_ principal são e
 
 `Camera` atualiza as matrizes de visão e de projeção a partir do campo de visão e dos planos de recorte, e recebe a movimentação pela janela da GLFW. `Keys` associa funções de _callback_ a teclas e ações definidas pela aplicação.
 
-=== Concorrência e _TaskMaster_
+=== Concorrência e TaskMaster
 
 O contexto do OpenGL está associado à _thread_ que o ativa, normalmente a principal, e as chamadas à interface de programação de aplicações (API, do inglês _application programming interface_) devem partir dela. O IFCG separa, portanto, o trabalho computacional, que pode ser executado em paralelo, da atualização da unidade de processamento gráfico (GPU, do inglês _graphics processing unit_), que permanece na _thread_ principal.
 
-O _TaskMaster_ (@fig_taskmaster) implementa esse trabalho paralelo como um _pool_ de _threads_. O número de _threads_ trabalhadoras é uma a menos que o de unidades de processamento disponíveis, mantendo-se pelo menos uma. As tarefas entram em três filas, de prioridade alta, média e baixa, e cada trabalhadora retira a próxima tarefa da fila de maior prioridade que não esteja vazia @ladeira. A sincronização usa um `mutex` e uma variável de condição, e as _threads_ são `std::jthread`, que recebem um `std::stop_token` para encerramento cooperativo #cite(label("williams2019c++")).
+O TaskMaster (@fig_taskmaster) implementa esse trabalho paralelo como um _pool_ de _threads_. O número de _threads_ trabalhadoras é uma a menos que o de unidades de processamento disponíveis, mantendo-se pelo menos uma. As tarefas entram em três filas, de prioridade alta, média e baixa, e cada trabalhadora retira a próxima tarefa da fila de maior prioridade que não esteja vazia @ladeira. A sincronização usa um _mutex_ e uma variável de condição, e as _threads_ são `std::jthread`, que recebem um `std::stop_token` para encerramento cooperativo #cite(label("williams2019c++")).
 
 \
 #figure(
-  caption: [Diagrama de classes do _TaskMaster_.],
+  caption: [Diagrama de classes do TaskMaster.],
   supplement: "Figura",
 )[
   #v(1.5em)
@@ -1302,7 +1358,7 @@ O _TaskMaster_ (@fig_taskmaster) implementa esse trabalho paralelo como um _pool
  Fonte: Elaborado pelo autor.
 ] <fig_taskmaster> \ #v(-1.5em)
 
-`Engine` oferece três operações sobre o _TaskMaster_. `runAsync` envia uma tarefa ao _pool_. `runOnMainThread` enfileira uma função para execução na _thread_ principal, na próxima iteração do laço. `runAsyncThenMain` combina as duas: a tarefa é calculada em uma trabalhadora, e o resultado é entregue a uma função que roda na _thread_ principal. No visualizador, a geração do ruído e da geometria do terreno e a construção do grafo de navegação ocorrem nas trabalhadoras, enquanto a criação das malhas e o envio à GPU ficam na _thread_ principal. A @fig_cena_visualizador mostra uma cena renderizada pelo visualizador, com a malha de um terreno gerado por ruído de Perlin e os caminhos encontrados pelos quatro algoritmos entre o mesmo par de vértices: Dijkstra em vermelho, A\* em azul, Greedy Best-First Search em verde e Weighted A\* em roxo. A avaliação do _TaskMaster_ nesse tipo de uso está resumida no #link(<apendice_taskmaster>)[Apêndice D].
+`Engine` oferece três operações sobre o TaskMaster. `runAsync` envia uma tarefa ao _pool_. `runOnMainThread` enfileira uma função para execução na _thread_ principal, na próxima iteração do laço. `runAsyncThenMain` combina as duas: a tarefa é calculada em uma trabalhadora, e o resultado é entregue a uma função que roda na _thread_ principal. No visualizador, a geração do ruído e da geometria do terreno e a construção do grafo de navegação ocorrem nas trabalhadoras, enquanto a criação das malhas e o envio à GPU ficam na _thread_ principal. A @fig_cena_visualizador mostra uma cena renderizada pelo visualizador, com a malha de um terreno gerado por ruído de Perlin e os caminhos encontrados pelos quatro algoritmos entre o mesmo par de vértices: _Dijkstra_ em vermelho, _A\*_ em azul, _Greedy Best-First Search_ em verde e _Weighted A\*_ em roxo. A avaliação do TaskMaster nesse tipo de uso está resumida no #link(<apendice_taskmaster>)[Apêndice E].
 
 \
 #figure(
@@ -1330,17 +1386,17 @@ Para o cálculo de memória, a função `graphMemoryBytes` soma o tamanho do obj
 
 Os algoritmos de busca estão no arquivo `search.hpp`, no _namespace_ `search`. Cada um deles é uma função genérica sobre `common::lwGraph<T>`, que recebe o vértice inicial, o vértice objetivo e, quando necessária, uma heurística. Todos retornam uma estrutura `SearchResult`, com o caminho encontrado, o custo acumulado e os contadores de execução. 
 
-Os quatro algoritmos têm implementações separadas, e o algoritmo de Dijkstra não é tratado como o algoritmo A\* com heurística nula. Todos seguem a mesma estrutura de busca ponto a ponto: a lista aberta começa apenas com o vértice inicial, e a busca termina quando o vértice objetivo é retirado dela. No algoritmo de Dijkstra, isso difere do pseudocódigo da @fig_dijkstra, que insere todos os vértices em $Q$ e só termina quando a fila esvazia. Como os vértices são retirados em ordem de custo, o caminho até o objetivo é o mesmo nas duas formas.
+Os quatro algoritmos têm implementações separadas, e o algoritmo de _Dijkstra_ não é tratado como o algoritmo _A\*_ com heurística nula. Todos seguem a mesma estrutura de busca ponto a ponto: a lista aberta começa apenas com o vértice inicial, e a busca termina quando o vértice objetivo é retirado dela. No algoritmo de _Dijkstra_, isso difere do pseudocódigo da @fig_dijkstra, que insere todos os vértices em $Q$ e só termina quando a fila esvazia. Como os vértices são retirados em ordem de custo, o caminho até o objetivo é o mesmo nas duas formas.
 
 === Algoritmos
 
-O algoritmo de Dijkstra ordena a lista aberta pelo custo acumulado `g`. O algoritmo A\* ordena pela soma `f = g + h`, usando como heurística a distância euclidiana tridimensional entre o vértice e o objetivo, a mesma usada pelos algoritmos Weighted A\* e Greedy Best-First Search (GBFS). A escolha decorre do peso das arestas, que em todas as representações é a distância euclidiana tridimensional entre os extremos. Com esse peso, nenhum caminho é mais curto que a linha reta, e a heurística euclidiana é consistente (ver @heuristicas), o que garante o caminho ótimo do algoritmo A\*. A distância de Manhattan superestimaria o custo dos passos diagonais, e a de Chebyshev, embora admissível, nunca é maior que a distância euclidiana e estima o custo restante com menos precisão. O algoritmo Weighted A\* usa `f = g + w·h`, com o fator `w` igual a 1,5 nos experimentos. O algoritmo GBFS ordena somente pela heurística. 
+O algoritmo de _Dijkstra_ ordena a lista aberta pelo custo acumulado `g`. O algoritmo _A\*_ ordena pela soma `f = g + h`, usando como heurística a distância euclidiana tridimensional entre o vértice e o objetivo, a mesma usada pelos algoritmos _Weighted A\*_ e _Greedy Best-First Search_ (GBFS). A escolha decorre do peso das arestas, que em todas as representações é a distância euclidiana tridimensional entre os extremos. Com esse peso, nenhum caminho é mais curto que a linha reta, e a heurística euclidiana é consistente (ver @heuristicas), o que garante o caminho ótimo do algoritmo _A\*_. A escolha prioriza, portanto, a qualidade do caminho encontrado em um espaço tridimensional, em que a altura também entra no custo. A distância de Manhattan superestimaria o custo dos passos diagonais, e a de Chebyshev, embora admissível, nunca é maior que a distância euclidiana e estima o custo restante com menos precisão. O algoritmo _Weighted A\*_ usa `f = g + w·h`, com o fator `w` igual a 1,5 nos experimentos. Esse valor foi escolhido como um meio-termo entre o algoritmo _A\*_, que corresponde a w = 1, e o _Greedy Best-First Search_, que corresponde ao caso em que o peso da heurística tende ao infinito. O algoritmo GBFS ordena somente pela heurística. 
 
 Como o algoritmo GBFS depende apenas de $h$, ele evidencia o efeito da escolha da heurística (ver @heuristicas). A @fig_heuristicas mostra os caminhos encontrados pelo algoritmo GBFS em um mesmo terreno e entre o mesmo par de vértices, com a distância euclidiana em vermelho, a de Manhattan em azul e a de Chebyshev em verde. A consulta liga dois cantos opostos do terreno. Com a distância de Chebyshev, como a diferença horizontal até o objetivo é a maior das três, apenas os passos diagonais reduzem $h$, e a busca segue a diagonal da grade sem ser influenciada pelo relevo. A distância euclidiana e a de Manhattan incluem a diferença de altura no cálculo, de modo que o relevo altera a ordem de exploração e o caminho se afasta da diagonal, com desvio maior para a distância de Manhattan. Fora do trecho central, o caminho obtido com a distância euclidiana coincide com o obtido com a de Chebyshev e fica encoberto por ele.
 
 \
 #figure(
-  caption: [Caminhos do algoritmo Greedy Best-First Search com diferentes heurísticas.],
+  caption: [Caminhos do algoritmo _Greedy Best-First Search_ com diferentes heurísticas.],
   supplement: "Figura",
 )[
   #v(1.5em)
@@ -1352,7 +1408,7 @@ Como o algoritmo GBFS depende apenas de $h$, ele evidencia o efeito da escolha d
 
 No algoritmo GBFS, como o custo acumulado não influencia a ordem, cada vértice entra na lista aberta uma única vez, na primeira vez em que é descoberto. Diferentemente do pseudocódigo da @fig_gbfs, a implementação mantém o custo acumulado de cada vértice: um custo menor encontrado depois, enquanto o vértice ainda está na lista aberta, atualiza o pai do vértice e o custo registrado, sem reinseri-lo. Por isso, o caminho retornado pode ter custo menor que o da formulação clássica do algoritmo.
 
-A lista aberta é uma fila de prioridade sem operação de redução de chave. Nos demais algoritmos, quando um vértice que já está na lista recebe um custo menor, ele é inserido novamente com a nova prioridade, e as entradas antigas são descartadas quando retiradas da fila, se o vértice já tiver sido expandido. Nos algoritmos A\* e Weighted A\*, os empates de prioridade são desfeitos pelo menor valor da heurística e, em seguida, pelo menor índice do vértice. No algoritmo de Dijkstra, que não usa heurística, e no algoritmo GBFS, cuja prioridade já é a própria heurística, o desempate é feito apenas pelo índice.
+A lista aberta é uma fila de prioridade sem operação de redução de chave. Nos demais algoritmos, quando um vértice que já está na lista recebe um custo menor, ele é inserido novamente com a nova prioridade, e as entradas antigas são descartadas quando retiradas da fila, se o vértice já tiver sido expandido. Nos algoritmos _A\*_ e _Weighted A\*_, os empates de prioridade são desfeitos pelo menor valor da heurística e, em seguida, pelo menor índice do vértice. No algoritmo de _Dijkstra_, que não usa heurística, e no algoritmo GBFS, cuja prioridade já é a própria heurística, o desempate é feito apenas pelo índice.
 
 === Aquisição de dados
 
@@ -1391,7 +1447,7 @@ A `createGrid2_5D` cria um vértice por pixel do mapa de altura, posicionado na 
 
 A `createVoxelGraph` constrói a grade voxelizada. Ela cria um vértice por pixel do mapa de altura, isto é, por coluna, com a altura arredondada para um número inteiro de _voxels_, sem construir o volume. Cada vértice se liga apenas aos vizinhos a leste e ao sul, ou seja, a vizinhança é de quatro direções sobre a superfície. O peso também é a distância euclidiana tridimensional, o que faz a diferença de altura entre colunas contribuir para o custo.
 
-Os grafos de vértices e dual partem da malha extraída por Marching Cubes (@fig_pipeline). Como o volume é preenchido até a altura arredondada de cada coluna (ver @voxels), as três representações que não são a grade 2.5D usam alturas discretizadas.
+Os grafos de vértices e dual partem da malha extraída por _Marching Cubes_ (@fig_pipeline). Como o volume é preenchido até a altura arredondada de cada coluna (ver @voxels), as três representações que não são a grade 2.5D usam alturas discretizadas.
 
 A `createVertexToVertex` cria um vértice para cada vértice da malha. Para cada triângulo, conecta seus três vértices por arestas, e uma aresta repetida entre triângulos vizinhos é inserida uma única vez. 
 
@@ -1441,7 +1497,7 @@ Os arquivos de saída e os registros da saída padrão e de erro de cada bloco f
 
 === Interface de linha de comando (CLI) <cli>
 
-A interface de linha de comando (CLI, do inglês _command-line interface_) é construída com a biblioteca CLI11 e reúne cinco subcomandos. O subcomando `test` executa uma geração visual com os parâmetros informados, e `heuristics` executa a mesma visualização comparando heurísticas no algoritmo Greedy Best-First Search. O subcomando `save` grava o mapa de ruído em um arquivo PNG, com a opção de salvar cada oitava separadamente. O subcomando `stats` executa a aquisição de uma variável em uma representação e recebe o número de terrenos por passo (`repetitions`), o número de passos, a semente base, o diretório de saída e, opcionalmente, os índices dos passos a executar. O subcomando `mcbench` mede o tempo de extração do Marching Cubes para uma lista de sementes. A CLI11 valida os parâmetros e rejeita opções desconhecidas e valores fora dos intervalos permitidos.
+A interface de linha de comando (CLI, do inglês _command-line interface_) é construída com a biblioteca CLI11 e reúne cinco subcomandos. O subcomando `test` executa uma geração visual com os parâmetros informados, e `heuristics` executa a mesma visualização comparando heurísticas no algoritmo _Greedy Best-First Search_. O subcomando `save` grava o mapa de ruído em um arquivo PNG, com a opção de salvar cada oitava separadamente. O subcomando `stats` executa a aquisição de uma variável em uma representação e recebe o número de terrenos por passo (`repetitions`), o número de passos, a semente base, o diretório de saída e, opcionalmente, os índices dos passos a executar. O subcomando `mcbench` mede o tempo de extração do _Marching Cubes_ para uma lista de sementes. A CLI11 valida os parâmetros e rejeita opções desconhecidas e valores fora dos intervalos permitidos.
 
 = Metodologia
 
@@ -1449,7 +1505,39 @@ Este capítulo descreve o método adotado para responder à questão central des
 
 == Tipo de pesquisa
 
-Este trabalho caracteriza-se como uma pesquisa experimental de natureza quantitativa, com abordagem comparativa e análise estatística. Os experimentos são conduzidos em terrenos gerados proceduralmente, nos quais cada fator de geração é variado isoladamente, mantendo-se os demais fixos @jain1991art. Os algoritmos de busca e as representações navegáveis são comparados sobre os mesmos terrenos, e as diferenças entre eles são avaliadas por meio de testes estatísticos sobre as medições coletadas.
+Este trabalho caracteriza-se como uma pesquisa experimental de natureza quantitativa, com abordagem comparativa e análise estatística. Os experimentos são conduzidos em terrenos gerados proceduralmente, nos quais cada fator de geração é variado isoladamente, mantendo-se os demais fixos @jain1991art. Os algoritmos de busca e as representações navegáveis são comparados sobre os mesmos terrenos, e as diferenças entre eles são avaliadas por meio de testes estatísticos sobre as medições coletadas. A @fig_etapas resume as etapas de desenvolvimento do trabalho. O processo não foi estritamente linear, com retornos pontuais a etapas anteriores ao longo do desenvolvimento.
+
+\
+#figure(
+  caption: [Etapas de desenvolvimento do trabalho.],
+  kind: image,
+  supplement: "Figura",
+)[
+  #v(1em)
+  #set text(size: 10pt)
+  #set par(justify: false)
+  #let etapas = (
+    [Revisão da literatura],
+    [Extensão da biblioteca de grafos (`lwGraph<T>`) e implementação dos algoritmos de busca],
+    [Gerador de terrenos por ruído de Perlin],
+    [Construção das quatro representações navegáveis],
+    [Visualizador 3D concorrente (IFCG e TaskMaster)],
+    [Definição do experimento (testes, níveis e número de terrenos)],
+    [Coleta automatizada das métricas],
+    [Análise estatística (ANOVA em modelo _split-plot_ e testes de Tukey)],
+    [Discussão e conclusões],
+  )
+  #let caixa(t) = box(width: 11cm, stroke: 0.6pt, inset: 6pt, radius: 2pt)[#align(center, t)]
+  #stack(
+    dir: ttb,
+    spacing: 3pt,
+    ..etapas.enumerate().map(((i, t)) => {
+      if i == 0 { caixa(t) } else { stack(dir: ttb, spacing: 3pt, align(center, text(size: 12pt)[↓]), caixa(t)) }
+    }),
+  )
+  #v(.5em)
+  #text(size: 10pt)[Fonte: Elaborado pelo autor.]
+] <fig_etapas> \ #v(-1.5em)
 
 == Ambiente <ambiente>
 
@@ -1463,7 +1551,7 @@ Durante a coleta, o governador de frequência era `powersave`, com o _driver_ `i
 
 == Variáveis
 
-As variáveis independentes são a representação navegável, o algoritmo de busca e os parâmetros de geração do terreno. A escala, que define a resolução da grade (ver @procedimento_testes), e os parâmetros de lacunaridade, persistência e comprimento de onda do ruído são testados um de cada vez, com os demais mantidos nos valores fixos de cada teste, indicados na @niveis. As métricas de desempenho são o tempo de busca, o número de vértices expandidos e o pico da lista aberta. A métrica de qualidade do caminho é o custo relativo, definido como o custo do caminho dividido pelo custo obtido pelo algoritmo de Dijkstra no mesmo terreno, representação e par de consulta. A @tab_variaveis resume essas variáveis.
+As variáveis independentes são a representação navegável, o algoritmo de busca e os parâmetros de geração do terreno. A escala, que define a resolução da grade (ver @procedimento_testes), e os parâmetros de lacunaridade, persistência e comprimento de onda do ruído são testados um de cada vez, com os demais mantidos nos valores fixos de cada teste, indicados na @niveis. As métricas de desempenho são o tempo de busca, o número de vértices expandidos e o pico da lista aberta. A métrica de qualidade do caminho é o custo relativo, definido como o custo do caminho dividido pelo custo obtido pelo algoritmo de _Dijkstra_ no mesmo terreno, representação e par de consulta. A @tab_variaveis resume essas variáveis.
 
 \
 #figure(
@@ -1475,12 +1563,12 @@ As variáveis independentes são a representação navegável, o algoritmo de bu
     align: left,
     [*Tipo*], [*Variável*], [*Descrição*],
     [Independente], [Representação navegável], [Grade 2.5D, grade voxelizada, grafo de vértices e grafo dual da malha],
-    [Independente], [Algoritmo de busca], [Dijkstra, A\*, Weighted A\* (peso 1,5) e Greedy Best-First Search],
-    [Independente], [Parâmetro de geração], [Escala (resolução da grade), lacunaridade, persistência e comprimento de onda \ (testados separadamente, com altura máxima $H$ igual à dimensão do terreno)],
+    [Independente], [Algoritmo de busca], [_Dijkstra_, _A\*_, _Weighted A\*_ (peso 1,5) e _Greedy Best-First Search_],
+    [Independente], [Parâmetro de geração], [Escala (resolução da grade), lacunaridade, persistência e comprimento de onda \ (testados separadamente; nos experimentos, a altura máxima $H$ é igual à dimensão do terreno)],
     [Dependente (desempenho)], [Tempo de busca], [Tempo da busca, excluída a construção do grafo, com mediana de repetições nas buscas abaixo de 5 ms],
     [Dependente (desempenho)], [Vértices expandidos], [Esforço da busca, medido em vértices expandidos],
     [Dependente (desempenho)], [Pico da lista aberta], [Maior número de elementos simultâneos na lista aberta],
-    [Dependente (qualidade)], [Custo relativo], [Custo do caminho dividido pelo custo do Dijkstra no mesmo par de consulta],
+    [Dependente (qualidade)], [Custo relativo], [Custo do caminho dividido pelo custo do _Dijkstra_ no mesmo par de consulta],
   )
   #v(.5em)
   Fonte: Elaborado pelo autor.
@@ -1488,55 +1576,55 @@ As variáveis independentes são a representação navegável, o algoritmo de bu
 
 == Níveis <niveis>
 
-Na escala, a dimensão do terreno assume os valores 500, 600, 700 e 800, com altura igual à dimensão e comprimento de onda igual à metade dela, lacunaridade 2 e persistência 0,5. Na lacunaridade, o valor varia de 1,5 a 2,25 em quatro níveis equidistantes, com dimensão 500, comprimento de onda 250 e persistência 0,5. Na persistência, o valor varia de 0,3 a 0,7 nos mesmos moldes, com lacunaridade 2. No comprimento de onda, o valor base assume 200, 275, 350 e 500, com dimensão 500, lacunaridade 2 e persistência 0,5. Todos os testes usam seis oitavas. Em todos eles, a altura máxima $H$ é igual à dimensão do terreno, de modo que $H = 500$ nos testes de lacunaridade, persistência e comprimento de onda. Com essa altura, a declividade média dos terrenos varia de 0,84, no comprimento de onda 500, a 4,20, na persistência 0,7, e permanece entre 1,64 e 1,66 na escala, em que apenas a resolução muda (#link(<apendice_tamanho>)[Apêndice E]).
+Na escala, a dimensão do terreno assume os valores 500, 600, 700 e 800, com altura igual à dimensão e comprimento de onda igual à metade dela, lacunaridade 2 e persistência 0,5. Na lacunaridade, o valor varia de 1,5 a 2,25 em quatro níveis equidistantes, com dimensão 500, comprimento de onda 250 e persistência 0,5. Na persistência, o valor varia de 0,3 a 0,7 nos mesmos moldes, com lacunaridade 2. No comprimento de onda, o valor base assume 200, 275, 350 e 500, com dimensão 500, lacunaridade 2 e persistência 0,5. Todos os testes usam seis oitavas. Em todos eles, a altura máxima $H$ é igual à dimensão do terreno, de modo que $H = 500$ nos testes de lacunaridade, persistência e comprimento de onda. Com isso, a proporção entre a altura e a extensão horizontal do terreno é a mesma em todos os testes e níveis. Com essa altura, a declividade média dos terrenos varia de 0,84, no comprimento de onda 500, a 4,20, na persistência 0,7, e permanece entre 1,64 e 1,66 na escala, em que apenas a resolução muda (#link(<apendice_tamanho>)[Apêndice F]).
 
 == Procedimento e métricas <procedimento_metricas>
 
-O procedimento de coleta é executado separadamente para cada teste (escala, lacunaridade, persistência e comprimento de onda) e para cada representação navegável. Em cada teste, o parâmetro avaliado assume quatro níveis, e para cada nível são avaliados 50 terrenos, distribuídos em cinco execuções independentes, com dez terrenos em cada uma. Cada bloco, formado por um teste e uma representação, roda em um processo separado em cada execução. A semente de cada execução é derivada de uma semente base fixa, de modo que todas as representações medem os mesmos terrenos.
+O procedimento de coleta é executado separadamente para cada teste (escala, lacunaridade, persistência e comprimento de onda) e para cada representação navegável. Em cada teste, o parâmetro avaliado assume quatro níveis, e para cada nível são avaliados 50 terrenos, distribuídos em cinco execuções independentes, com dez terrenos em cada uma. O número de terrenos por nível foi definido para fornecer amostras suficientes à análise de variância, mantendo o tempo total de coleta viável. Quatro níveis permitem observar a variação de cada parâmetro ao longo de uma faixa de valores e verificar se o seu efeito é linear, o que dois níveis não mostrariam, sem multiplicar o número de amostras e o tempo de coleta. Cada bloco, formado por um teste e uma representação, roda em um processo separado em cada execução. A semente de cada execução é derivada de uma semente base fixa, de modo que todas as representações medem os mesmos terrenos.
 
 Para cada terreno, o mapa de altura é gerado por ruído de Perlin e convertido no grafo da representação avaliada. Em seguida, são definidas as duas diagonais do terreno como consultas de canto a canto. Os pontos de início e de destino são associados ao vértice mais próximo do grafo, e cada algoritmo é executado sobre cada consulta. Grafos vazios e consultas sem caminho são tratados como descrito na @procedimento_testes.
 
-As métricas registradas são: o tempo de busca (ver @search); o número de vértices expandidos; o pico da lista aberta; e o custo relativo, calculado como o custo do caminho dividido pelo custo do algoritmo de Dijkstra na mesma consulta. Antes de cada cronometragem, a mesma busca é executada uma vez sem medição, para que a memória e o _cache_ estejam aquecidos. As pausas entre blocos, o controle de temperatura, a reexecução de blocos com _throttling_ térmico e o embaralhamento da ordem dos blocos são descritos na @acquire.
+As métricas registradas são: o tempo de busca (ver @search); o número de vértices expandidos; o pico da lista aberta; e o custo relativo, calculado como o custo do caminho dividido pelo custo do algoritmo de _Dijkstra_ na mesma consulta. Antes de cada cronometragem, a mesma busca é executada uma vez sem medição, para que a memória e o _cache_ estejam aquecidos. As pausas entre blocos, o controle de temperatura, a reexecução de blocos com _throttling_ térmico e o embaralhamento da ordem dos blocos são descritos na @acquire.
 
-A extração da malha pelo algoritmo de Marching Cubes é medida em cada terreno dos grafos de vértices e dual, separadamente do tempo de construção do grafo. Como esses dois grafos usam a mesma malha, esse custo se soma ao tempo de construção de ambos.
+A extração da malha pelo algoritmo de _Marching Cubes_ é medida em cada terreno dos grafos de vértices e dual, separadamente do tempo de construção do grafo. Como esses dois grafos usam a mesma malha, esse custo se soma ao tempo de construção de ambos.
 
 == Protocolo estatístico
 
 A unidade experimental é o terreno. Para cada terreno, calcula-se a média dos logaritmos naturais das medidas das duas consultas, e todas as métricas são analisadas nessa escala logarítmica, já que tempos, contagens e custos tendem a variar de forma multiplicativa.
 
-Os dados são analisados por uma ANOVA em modelo de _split-plot_, conforme @anova. O nível do parâmetro é um fator entre terrenos, pois cada nível tem seus próprios terrenos. O algoritmo e a representação são fatores dentro do terreno, medidos sobre o mesmo terreno. Cada efeito dentro do terreno é testado contra sua interação com o terreno, e os graus de liberdade são corrigidos pelo método de Greenhouse-Geisser em todos os efeitos dentro do terreno, sem teste prévio de esfericidade. O nível de significância é α = 0,05.
+Os dados são analisados por uma ANOVA em modelo de _split-plot_, conforme @split_plot. O nível do parâmetro é um fator entre terrenos, pois cada nível tem seus próprios terrenos. O algoritmo e a representação são fatores dentro do terreno, medidos sobre o mesmo terreno. Cada efeito dentro do terreno é testado contra sua interação com o terreno, e os graus de liberdade são corrigidos pelo método de Greenhouse-Geisser em todos os efeitos dentro do terreno, sem teste prévio de esfericidade. O nível de significância é α = 0,05.
 
-O teste _post hoc_ de Tukey, descrito na @tukey, é aplicado depois da ANOVA de duas formas. Dentro do terreno, comparam-se as representações para cada algoritmo e os algoritmos para cada representação, com o erro da interação. Entre níveis, comparam-se os níveis para cada par de algoritmo e representação, tratados como grupos independentes. O custo relativo é analisado apenas para os algoritmos Weighted A\* e Greedy Best-First Search. Para o algoritmo de Dijkstra, ele é igual a 1 por definição. Para o algoritmo A\*, também é igual a 1, pois o peso de cada aresta é a distância euclidiana entre seus extremos, o que torna a heurística consistente (ver @heuristicas).
+O teste _post hoc_ de Tukey, descrito na @tukey, é aplicado depois da ANOVA de duas formas. Dentro do terreno, comparam-se as representações para cada algoritmo e os algoritmos para cada representação, com o erro da interação. Entre níveis, comparam-se os níveis para cada par de algoritmo e representação, tratados como grupos independentes. O custo relativo é analisado apenas para os algoritmos _Weighted A\*_ e _Greedy Best-First Search_. Para o algoritmo de _Dijkstra_, ele é igual a 1 por definição. Para o algoritmo _A\*_, também é igual a 1, pois o peso de cada aresta é a distância euclidiana entre seus extremos, o que torna a heurística consistente (ver @heuristicas).
 
 A normalidade dos resíduos é verificada pelo teste de Shapiro-Wilk, separadamente dentro do terreno e entre terrenos. Como esse teste rejeita desvios pequenos quando o número de observações é grande, a estatística W é lida junto com o valor de p. As análises são feitas em Python, com as versões listadas na @ambiente.
 
 == Ameaças <ameacas>
 
-Quanto à validade interna, o tempo de busca inclui a inicialização dos vetores de estado da busca, que cresce com o número de vértices e pesa mais, proporcionalmente, em buscas com poucas expansões. Esse tempo de inicialização é medido separadamente para cada grafo, o que permite estimar a sua parcela no tempo de busca. Para o algoritmo de Dijkstra e o algoritmo A\*, essa parcela fica entre 0,28% e 0,46% do tempo de busca (@tab_astar_dij).
+Quanto à validade interna, o tempo de busca inclui a inicialização dos vetores de estado da busca, que cresce com o número de vértices e pesa mais, proporcionalmente, em buscas com poucas expansões. Esse tempo de inicialização é medido separadamente para cada grafo, o que permite estimar a sua parcela no tempo de busca. Para o algoritmo de _Dijkstra_ e o algoritmo _A\*_, essa parcela fica entre 0,28% e 0,46% do tempo de busca (@tab_astar_dij).
 
-Quanto à validade de construção, o peso do algoritmo Weighted A\* foi fixado em 1,5, de modo que os resultados se referem a esse valor. O custo relativo é comparável dentro de cada representação, pois usa o mesmo grafo como referência, mas não é diretamente comparável entre representações.
+Quanto à validade de construção, o peso do algoritmo _Weighted A\*_ foi fixado em 1,5, de modo que os resultados se referem a esse valor. O custo relativo é comparável dentro de cada representação, pois usa o mesmo grafo como referência, mas não é diretamente comparável entre representações.
 
-As diferenças entre as representações também misturam a estrutura do grafo e a geometria. Com $H = 500$ em uma grade de 500 × 500, o relevo é íngreme, e a malha extraída pelo Marching Cubes forma paredes verticais entre colunas vizinhas. Por isso, o grafo de vértices tem entre 2,1 e 6,5 vértices por coluna do mapa de altura, e o grafo dual, entre 4,1 e 12,9 (#link(<apendice_tamanho>)[Apêndice E]). Além disso, a superfície extraída passa entre o último _voxel_ preenchido e o primeiro vazio de cada coluna, de modo que os vértices e os baricentros da malha não ocupam as coordenadas dos vértices das grades. Entre as duas grades, a comparação mistura a altura discretizada e a vizinhança, de quatro direções na grade voxelizada e de oito na grade 2.5D.
+As diferenças entre as representações também misturam a estrutura do grafo e a geometria. Com $H = 500$ em uma grade de 500 × 500, o relevo é íngreme, e a malha extraída pelo _Marching Cubes_ forma paredes verticais entre colunas vizinhas. Por isso, o grafo de vértices tem entre 2,1 e 6,5 vértices por coluna do mapa de altura, e o grafo dual, entre 4,1 e 12,9 (#link(<apendice_tamanho>)[Apêndice F]). Além disso, a superfície extraída passa entre o último _voxel_ preenchido e o primeiro vazio de cada coluna, de modo que os vértices e os baricentros da malha não ocupam as coordenadas dos vértices das grades. Entre as duas grades, a comparação mistura a altura discretizada e a vizinhança, de quatro direções na grade voxelizada e de oito na grade 2.5D.
 
 Quanto à validade estatística, os resíduos não seguem distribuição normal pelo teste de Shapiro-Wilk, sobretudo dentro do terreno. A transformação logarítmica e o desenho balanceado, com o mesmo número de terrenos por nível, tendem a reduzir o efeito dessa violação sobre a ANOVA @montgomery2013design, mas os valores de p devem ser lidos com cautela.
 
-Quanto à validade externa, os terrenos são gerados apenas por ruído de Perlin, em um único computador e sem obstáculos dinâmicos. Os resultados se referem a esse tipo de terreno e a esse ambiente. As consultas ligam apenas cantos opostos do terreno. Para o algoritmo de Dijkstra, isso equivale a percorrer o grafo inteiro, já que o destino está entre os últimos vértices retirados da lista aberta, e consultas mais curtas ou com extremos aleatórios podem se comportar de outro modo.
+Quanto à validade externa, os terrenos são gerados apenas por ruído de Perlin, em um único computador e sem obstáculos dinâmicos. Os resultados se referem a esse tipo de terreno e a esse ambiente. As consultas ligam apenas cantos opostos do terreno. Para o algoritmo de _Dijkstra_, isso equivale a percorrer o grafo inteiro, já que o destino está entre os últimos vértices retirados da lista aberta, e consultas mais curtas ou com extremos aleatórios podem se comportar de outro modo.
 
 = Resultados <resultados>
 
-Este capítulo apresenta as quatro métricas (tempo de busca, vértices expandidos, pico da lista aberta e custo relativo) nos quatro testes de geração. Os valores são médias geométricas, e os efeitos são apresentados pelo eta-quadrado parcial ($eta_p^2$, ver @eta_parcial) e pela razão entre os níveis extremos. A ANOVA em modelo _split-plot_, com correção de Greenhouse-Geisser e α = 0,05, e os testes de Tukey estão nos apêndices (Apêndices #link(<apendice_anova>)[A] e #link(<apendice_tukey>)[B]). Dentro do terreno, o teste de Shapiro-Wilk rejeita a normalidade dos resíduos em todas as métricas (p < 0,001), o que é tratado na @ameacas. Os efeitos de algoritmo e de representação, comuns aos quatro testes, são apresentados uma única vez na @res_comuns.
+Este capítulo apresenta as quatro métricas (tempo de busca, vértices expandidos, pico da lista aberta e custo relativo) nos quatro testes de geração. Os valores são médias geométricas, e os efeitos são apresentados pelo eta-quadrado parcial ($eta_p^2$, ver @eta_parcial) e pela razão entre os níveis extremos. A ANOVA em modelo _split-plot_, com correção de Greenhouse-Geisser e α = 0,05, e os testes de Tukey estão nos apêndices (Apêndices #link(<apendice_anova>)[B] e #link(<apendice_tukey>)[C]). Dentro do terreno, o teste de Shapiro-Wilk rejeita a normalidade dos resíduos em todas as métricas (p < 0,001), o que é tratado na @ameacas. Os efeitos de algoritmo e de representação, comuns aos quatro testes, são apresentados uma única vez na @res_comuns.
 
 == Efeitos comuns aos testes <res_comuns>
 
-Nos quatro testes, o tempo de busca segue a mesma ordem entre os algoritmos: o algoritmo Greedy Best-First Search é o mais rápido, seguido dos algoritmos Weighted A\*, Dijkstra e A\* (@tab_comum_tempo). A redução de vértices expandidos pelo algoritmo A\* em relação ao algoritmo de Dijkstra depende da representação (@tab_astar_dij). Ela é de 35% a 42% na grade 2.5D, de 32% a 35% no grafo de vértices e de 19% a 23% no grafo dual. Na grade voxelizada, é de apenas cerca de 3%, e a diferença não é significativa (p entre 0,10 e 0,23). Essa economia não aparece no tempo. Na grade 2.5D, os dois algoritmos não diferem em nenhum teste (razão de tempo entre o algoritmo A\* e o de Dijkstra entre 0,99 e 1,04), e na grade voxelizada o algoritmo A\* gasta entre 1,22 e 1,26 vez o tempo do algoritmo de Dijkstra (@tab_astar_dij).
+Nos quatro testes, o tempo de busca segue a mesma ordem entre os algoritmos: o algoritmo _Greedy Best-First Search_ é o mais rápido, seguido dos algoritmos _Weighted A\*_, _Dijkstra_ e _A\*_ (@tab_comum_tempo). A redução de vértices expandidos pelo algoritmo _A\*_ em relação ao algoritmo de _Dijkstra_ depende da representação (@tab_comum_exp e @tab_astar_dij). Ela é de 35% a 42% na grade 2.5D, de 32% a 34% no grafo de vértices e de 19% a 23% no grafo dual. Na grade voxelizada, é de apenas cerca de 3%, e a diferença não é significativa (p entre 0,10 e 0,23). Essa economia pouco aparece no tempo (@tab_astar_dij). Na grade 2.5D, os dois algoritmos não diferem em nenhum teste (razão de tempo entre o algoritmo _A\*_ e o de _Dijkstra_ entre 0,99 e 1,04). No grafo de vértices, o algoritmo _A\*_ é de 3% a 7% mais rápido (razão entre 0,93 e 0,97, com diferença significativa em três dos quatro testes), e no grafo dual é de 2% a 5% mais lento (razão entre 1,02 e 1,05, com diferença significativa apenas no teste de escala). Na grade voxelizada, o algoritmo _A\*_ gasta entre 1,22 e 1,26 vez o tempo do algoritmo de _Dijkstra_.
 
-O pico da lista aberta inverte essa relação. O algoritmo de Dijkstra tem o menor pico entre os algoritmos em todos os testes, e o algoritmo Weighted A\* tem o maior (@tab_comum_pico). Entre as representações, o grafo de vértices tem o maior pico e a grade voxelizada o menor, e o grafo dual, que expande mais vértices, fica abaixo do grafo de vértices.
+O pico da lista aberta inverte essa relação. O algoritmo de _Dijkstra_ tem o menor pico entre os algoritmos em todos os testes, e o algoritmo _Weighted A\*_ tem o maior (@tab_comum_pico). Entre as representações, o grafo de vértices tem o maior pico e a grade voxelizada o menor, e o grafo dual, que expande mais vértices, fica abaixo do grafo de vértices.
 
-As representações seguem a mesma ordem de tempo nos quatro testes, da mais rápida à mais lenta: grade 2.5D, grade voxelizada, grafo de vértices e grafo dual. A interação entre algoritmo e representação, com $eta_p^2$ entre 0,89 e 0,93 no tempo, altera essa ordem para alguns algoritmos. No teste de escala, o algoritmo de Dijkstra leva 135,4 ms na grade voxelizada e 216,0 ms na grade 2.5D, enquanto o algoritmo Weighted A\* leva 128,2 ms na voxelizada e 22,6 ms na grade 2.5D (médias dos quatro níveis).
+As representações seguem a mesma ordem de tempo nos quatro testes, da mais rápida à mais lenta: grade 2.5D, grade voxelizada, grafo de vértices e grafo dual. A interação entre algoritmo e representação, com $eta_p^2$ entre 0,89 e 0,93 no tempo, altera essa ordem para alguns algoritmos. No teste de escala, o algoritmo de _Dijkstra_ leva 135,4 ms na grade voxelizada e 216,0 ms na grade 2.5D, enquanto o algoritmo _Weighted A\*_ leva 128,2 ms na voxelizada e 22,6 ms na grade 2.5D (médias dos quatro níveis).
 
-O algoritmo é o fator de maior efeito sobre o custo relativo, com $eta_p^2$ entre 0,978 e 0,989. O algoritmo Weighted A\* fica em torno de 1,03 vez o custo do algoritmo de Dijkstra, e o algoritmo Greedy Best-First Search, entre 1,18 e 1,28 vez. O grafo de vértices tem o maior custo relativo médio entre as representações em todos os testes (@tab_comum_custo).
+O algoritmo é o fator de maior efeito sobre o custo relativo, com $eta_p^2$ entre 0,978 e 0,989. O algoritmo _Weighted A\*_ fica em torno de 1,03 vez o custo do algoritmo de _Dijkstra_, e o algoritmo _Greedy Best-First Search_, entre 1,18 e 1,28 vez. O grafo de vértices tem o maior custo relativo médio entre as representações em todos os testes (@tab_comum_custo).
 
-O tamanho dos grafos também difere entre as representações (@tab_tamanho_grafos). Nas grades, o número de vértices é igual ao número de colunas do mapa de altura e não muda com o relevo, enquanto nos grafos de vértices e dual ele cresce com o relevo. O grafo dual tem cerca do dobro dos vértices do grafo de vértices e praticamente o mesmo número de arestas, e a grade 2.5D tem cerca de quatro arestas por vértice, o dobro da grade voxelizada. A construção dos grafos, que não entra no tempo de busca, leva entre 0,03 e 0,09 s nas grades, entre 0,11 e 0,52 s no grafo de vértices e entre 2,51 e 10,72 s no grafo dual. A extração da malha pelo Marching Cubes, comum aos dois últimos, acrescenta entre 0,79 e 4,18 s (@tab_construcao).
+O tamanho dos grafos também difere entre as representações (@tab_tamanho_grafos). Nas grades, o número de vértices é igual ao número de colunas do mapa de altura e não muda com o relevo, enquanto nos grafos de vértices e dual ele cresce com o relevo. O grafo dual tem cerca do dobro dos vértices do grafo de vértices e praticamente o mesmo número de arestas, e a grade 2.5D tem cerca de quatro arestas por vértice, o dobro da grade voxelizada. A construção dos grafos, que não entra no tempo de busca, leva entre 0,03 e 0,09 s nas grades, entre 0,11 e 0,52 s no grafo de vértices e entre 2,51 e 10,72 s no grafo dual. A extração da malha pelo _Marching Cubes_, comum aos dois últimos, acrescenta entre 0,79 e 4,18 s (@tab_construcao).
 
 \
 #figure(
@@ -1547,8 +1635,8 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
     columns: (auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right, right),
     [*Fator*], [*Escala*], [*Lacunaridade*], [*Persistência*], [*Comp. de onda*],
-    [Dijkstra], [386,0], [212,7], [243,1], [203,9],
-    [A\*], [414,1], [220,7], [255,6], [212,8],
+    [_Dijkstra_], [386,0], [212,7], [243,1], [203,9],
+    [_A\*_], [414,1], [220,7], [255,6], [212,8],
     [WA\*], [104,3], [48,5], [68,5], [33,7],
     [GBFS], [2,3], [1,4], [1,7], [1,3],
     table.hline(stroke: 0.5pt),
@@ -1570,8 +1658,8 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
     columns: (auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right, right),
     [*Fator*], [*Escala*], [*Lacunaridade*], [*Persistência*], [*Comp. de onda*],
-    [Dijkstra], [860 130], [507 375], [553 502], [490 377],
-    [A\*], [660 544], [373 948], [421 981], [359 044],
+    [_Dijkstra_], [860 130], [507 375], [553 502], [490 377],
+    [_A\*_], [660 544], [373 948], [421 981], [359 044],
     [WA\*], [154 972], [75 438], [103 208], [51 794],
     [GBFS], [1 797], [1 299], [1 629], [1 214],
     table.hline(stroke: 0.5pt),
@@ -1586,14 +1674,14 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
 
 \
 #figure(
-  caption: [Razões entre o A\* e o Dijkstra por representação.],
+  caption: [Razões entre o _A\*_ e o _Dijkstra_ por representação.],
   supplement: "Tabela",
 )[
   #set par(justify: false)
   #tabela-abnt(
     columns: (auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right, right),
-    [*Representação*], [*Expandidos A\*/Dij.*], [*p (Tukey)*], [*Tempo A\*/Dij.*], [*Inicialização (%)*],
+    [*Representação*], [*Expandidos _A\*_/Dij.*], [*p (Tukey)*], [*Tempo _A\*_/Dij.*], [*Inicialização (%)*],
     [Grade 2.5D], [0,58–0,65], [< 0,001], [0,99–1,04], [0,28–0,29],
     [Grade voxelizada], [0,96–0,97], [0,10–0,23], [1,22–1,26], [0,36–0,46],
     [Grafo de vértices], [0,66–0,68], [< 0,001], [0,93–0,97], [0,30–0,35],
@@ -1601,7 +1689,7 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
   )
   #v(.5em)
   Fonte: Elaborado pelo autor. \
-  #text(size: 10pt)[Nota: faixas entre os quatro testes. Razões: médias geométricas entre terrenos da razão no mesmo terreno. p: comparação de Tukey dentro do terreno entre A\* e Dijkstra em vértices expandidos. Inicialização: tempo de inicialização dos vetores de estado dividido pelo tempo de busca, média geométrica, Dijkstra e A\*.]
+  #text(size: 10pt)[Nota: faixas entre os quatro testes. Razões: médias geométricas entre terrenos da razão no mesmo terreno. p: comparação de Tukey dentro do terreno entre _A\*_ e _Dijkstra_ em vértices expandidos. Inicialização: tempo de inicialização dos vetores de estado dividido pelo tempo de busca, média geométrica, _Dijkstra_ e _A\*_.]
 ] <tab_astar_dij>
 
 \
@@ -1613,8 +1701,8 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
     columns: (auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, right, right, right, right),
     [*Fator*], [*Escala*], [*Lacunaridade*], [*Persistência*], [*Comp. de onda*],
-    [Dijkstra], [2 048], [1 523], [1 741], [1 463],
-    [A\*], [4 180], [3 190], [3 500], [3 094],
+    [_Dijkstra_], [2 048], [1 523], [1 741], [1 463],
+    [_A\*_], [4 180], [3 190], [3 500], [3 094],
     [WA\*], [6 743], [4 951], [5 401], [4 754],
     [GBFS], [2 882], [2 186], [2 335], [2 134],
     table.hline(stroke: 0.5pt),
@@ -1629,7 +1717,7 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
 
 \
 #figure(
-  caption: [Custo relativo por algoritmo e representação em cada teste (somente Weighted A\* e Greedy Best-First Search).],
+  caption: [Custo relativo por algoritmo e representação em cada teste (somente _Weighted A\*_ e _Greedy Best-First Search_).],
   supplement: "Tabela",
 )[
   #tabela-abnt(
@@ -1665,7 +1753,7 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
   )
   #v(.5em)
   Fonte: Elaborado pelo autor. \
-  #text(size: 10pt)[Nota: colunas dos testes com o número de vértices |V|, em milhares, do menor ao maior nível (média dos 50 terrenos de cada nível). Valores por nível no #link(<apendice_tamanho>)[Apêndice E].]
+  #text(size: 10pt)[Nota: colunas dos testes com o número de vértices |V|, em milhares, do menor ao maior nível (média dos 50 terrenos de cada nível). Valores por nível no #link(<apendice_tamanho>)[Apêndice F].]
 ] <tab_tamanho_grafos>
 
 \
@@ -1682,7 +1770,7 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
     [Grade voxelizada], [0,03–0,09], [0,03], [0,03], [0,03],
     [Grafo de vértices], [0,21–0,52], [0,12–0,28], [0,12–0,44], [0,11–0,25],
     [Grafo dual], [4,09–10,72], [2,82–5,12], [2,71–8,85], [2,51–4,88],
-    [Extração da malha (Marching Cubes)], [1,13–4,18], [0,86–1,06], [0,84–1,53], [0,79–1,06],
+    [Extração da malha (_Marching Cubes_)], [1,13–4,18], [0,86–1,06], [0,84–1,53], [0,79–1,06],
   )
   #v(.5em)
   Fonte: Elaborado pelo autor. \
@@ -1691,13 +1779,13 @@ O tamanho dos grafos também difere entre as representações (@tab_tamanho_graf
 
 == Tempo de busca <res_tempo>
 
-Na escala, o tempo de busca quase triplica entre os níveis 500 e 800 (razão 2,81; $eta_p^2$ = 0,901; @tab_nivel_tempo). O efeito é quase uniforme entre algoritmos e representações, com interações pequenas ($eta_p^2$ de 0,082 e 0,071). O maior desvio está no algoritmo Weighted A\* na grade 2.5D, cuja razão é 3,95, enquanto os demais casos ficam entre 2,26 e 3,68 (@fig_res_escala_tempo).
+Na escala, o tempo de busca quase triplica entre os níveis 500 e 800 (razão 2,81; $eta_p^2$ = 0,901; @tab_nivel_tempo). O efeito é quase uniforme entre algoritmos e representações, com interações pequenas ($eta_p^2$ de 0,082 e 0,071). O maior desvio está no algoritmo _Weighted A\*_ na grade 2.5D, cuja razão é 3,95, enquanto os demais casos ficam entre 2,26 e 3,68 (@fig_res_escala_tempo).
 
-Com a lacunaridade, o tempo de busca mais que dobra entre 1,5 e 2,25 (razão 2,23; $eta_p^2$ = 0,853). Aqui o efeito não é uniforme, e as interações com o algoritmo ($eta_p^2$ = 0,639) e com a representação ($eta_p^2$ = 0,698) são grandes. O algoritmo Weighted A\* é o mais sensível: fora da grade voxelizada (razão 1,80), seu tempo cresce entre 7,56 e 10,73 vezes entre os níveis extremos, com o maior efeito na grade 2.5D, enquanto os algoritmos de Dijkstra e A\* ficam entre 1,20 e 2,42 (@fig_res_lac_tempo).
+Com a lacunaridade, o tempo de busca mais que dobra entre 1,5 e 2,25 (razão 2,23; $eta_p^2$ = 0,853). Aqui o efeito não é uniforme, e as interações com o algoritmo ($eta_p^2$ = 0,639) e com a representação ($eta_p^2$ = 0,698) são grandes. O algoritmo _Weighted A\*_ é o mais sensível: fora da grade voxelizada (razão 1,80), seu tempo cresce entre 7,56 e 10,73 vezes entre os níveis extremos, com o maior efeito na grade 2.5D, enquanto os algoritmos de _Dijkstra_ e _A\*_ ficam entre 1,20 e 2,42 (@fig_res_lac_tempo).
 
-Com a persistência, o tempo de busca quadruplica de 0,3 para 0,7 (razão 4,09; $eta_p^2$ = 0,951; @tab_nivel_tempo). O efeito não é uniforme, com interação entre nível e representação de $eta_p^2$ = 0,915 e entre nível e algoritmo de $eta_p^2$ = 0,793. O algoritmo Weighted A\* volta a ser o mais sensível: seu tempo cresce 39,93 vezes na grade 2.5D e 34,49 vezes no grafo de vértices entre os mesmos níveis, mas apenas 2,44 vezes na grade voxelizada (@fig_res_pers_tempo).
+Com a persistência, o tempo de busca quadruplica de 0,3 para 0,7 (razão 4,09; $eta_p^2$ = 0,951; @tab_nivel_tempo). O efeito não é uniforme, com interação entre nível e representação de $eta_p^2$ = 0,915 e entre nível e algoritmo de $eta_p^2$ = 0,793. O algoritmo _Weighted A\*_ volta a ser o mais sensível: seu tempo cresce 39,93 vezes na grade 2.5D e 34,49 vezes no grafo de vértices entre os mesmos níveis, mas apenas 2,44 vezes na grade voxelizada (@fig_res_pers_tempo).
 
-No comprimento de onda, o tempo de busca cai para 0,41 do valor inicial entre 200 e 500 ($eta_p^2$ = 0,885; @tab_nivel_tempo). As interações também são grandes, com $eta_p^2$ de 0,730 para o algoritmo e 0,759 para a representação. O tempo do algoritmo Weighted A\* na grade 2.5D cai para 0,065 do valor inicial, a maior queda entre todas as combinações (@fig_res_comp_tempo).
+No comprimento de onda, o tempo de busca cai para 0,41 do valor inicial entre 200 e 500 ($eta_p^2$ = 0,885; @tab_nivel_tempo). As interações também são grandes, com $eta_p^2$ de 0,730 para o algoritmo e 0,759 para a representação. O tempo do algoritmo _Weighted A\*_ na grade 2.5D cai para 0,065 do valor inicial, a maior queda entre todas as combinações (@fig_res_comp_tempo).
 
 \
 #figure(
@@ -1763,9 +1851,9 @@ No comprimento de onda, o tempo de busca cai para 0,41 do valor inicial entre 20
 
 == Vértices expandidos <res_expandidos>
 
-Os vértices expandidos seguem a mesma direção do tempo nos quatro testes. Na escala, na lacunaridade e na persistência, o número de expansões sobe com o nível, e no comprimento de onda cai, com $eta_p^2$ entre 0,79 e 0,93 (@tab_nivel_exp). A razão entre os níveis extremos varia de 0,44 a 3,80 entre os testes. As figuras por teste estão no #link(<apendice_figuras>)[Apêndice C] (Figuras #ref(<fig_apx_scale_expandidos>, supplement: none), #ref(<fig_apx_lac_expandidos>, supplement: none), #ref(<fig_apx_pers_expandidos>, supplement: none) e #ref(<fig_apx_frequency_expandidos>, supplement: none)).
+Os vértices expandidos seguem a mesma direção do tempo nos quatro testes. Na escala, na lacunaridade e na persistência, o número de expansões sobe com o nível, e no comprimento de onda cai, com $eta_p^2$ entre 0,79 e 0,93 (@tab_nivel_exp). A razão entre os níveis extremos varia de 0,44 a 3,80 entre os testes. As figuras por teste estão no #link(<apendice_figuras>)[Apêndice D] (Figuras #ref(<fig_apx_scale_expandidos>, supplement: none), #ref(<fig_apx_lac_expandidos>, supplement: none), #ref(<fig_apx_pers_expandidos>, supplement: none) e #ref(<fig_apx_frequency_expandidos>, supplement: none)).
 
-A exceção é o algoritmo de Dijkstra nas grades 2.5D e voxelizada, cujo número de vértices expandidos só muda com a escala. Na lacunaridade, na persistência e no comprimento de onda, a razão entre os níveis extremos é de 1,00 nas duas grades. A diferença entre os níveis extremos não é significativa na lacunaridade (Tukey, p = 0,529 na grade 2.5D e p = 0,632 na grade voxelizada, indicada pelo sobrescrito da @tab_tukey_niveis) e, nos outros dois testes, é significativa, mas sem relevância prática.
+A exceção é o algoritmo de _Dijkstra_ nas grades 2.5D e voxelizada, cujo número de vértices expandidos só muda com a escala. Na lacunaridade, na persistência e no comprimento de onda, a razão entre os níveis extremos é de 1,00 nas duas grades. A diferença entre os níveis extremos não é significativa na lacunaridade (Tukey, p = 0,529 na grade 2.5D e p = 0,632 na grade voxelizada, indicada pelo sobrescrito da @tab_tukey_niveis) e, nos outros dois testes, é significativa, mas sem relevância prática.
 
 \
 #figure(
@@ -1787,7 +1875,7 @@ A exceção é o algoritmo de Dijkstra nas grades 2.5D e voxelizada, cujo númer
 
 == Pico da lista aberta <res_pico>
 
-O pico da lista aberta segue a direção do tempo: sobe na escala, na lacunaridade e na persistência, e cai no comprimento de onda, com $eta_p^2$ entre 0,935 e 0,983 (@tab_nivel_pico). Na escala, a interação com a representação é pequena ($eta_p^2$ = 0,025; p = 0,098), e nos outros testes é grande, entre 0,73 e 0,91. A exceção é o algoritmo Weighted A\*: na lacunaridade, o pico cai na grade voxelizada (razão 0,64) e sobe na grade 2.5D (razão 2,35; @tab_tukey_niveis).
+O pico da lista aberta segue a direção do tempo: sobe na escala, na lacunaridade e na persistência, e cai no comprimento de onda, com $eta_p^2$ entre 0,935 e 0,983 (@tab_nivel_pico). Na escala, a interação com a representação é pequena ($eta_p^2$ = 0,025; p = 0,098), e nos outros testes é grande, entre 0,73 e 0,91. A exceção é o algoritmo _Weighted A\*_: na lacunaridade, o pico cai na grade voxelizada (razão 0,64) e sobe na grade 2.5D (razão 2,35; @tab_tukey_niveis).
 
 \
 #figure(
@@ -1809,13 +1897,13 @@ O pico da lista aberta segue a direção do tempo: sobe na escala, na lacunarida
 
 == Custo relativo <res_custo>
 
-Ao contrário do tempo, o custo relativo não varia significativamente com a escala (p = 0,059; $eta_p^2$ = 0,037). Na lacunaridade e na persistência, ele sobe, e no comprimento de onda cai, com $eta_p^2$ entre 0,86 e 0,96 (@tab_nivel_custo). As figuras por teste estão no #link(<apendice_figuras>)[Apêndice C] (Figuras #ref(<fig_apx_scale_custo_relativo>, supplement: none), #ref(<fig_apx_lac_custo_relativo>, supplement: none), #ref(<fig_apx_pers_custo_relativo>, supplement: none) e #ref(<fig_apx_frequency_custo_relativo>, supplement: none)).
+Ao contrário do tempo, o custo relativo não varia significativamente com a escala (p = 0,059; $eta_p^2$ = 0,037). Na lacunaridade e na persistência, ele sobe, e no comprimento de onda cai, com $eta_p^2$ entre 0,86 e 0,96 (@tab_nivel_custo). As figuras por teste estão no #link(<apendice_figuras>)[Apêndice D] (Figuras #ref(<fig_apx_scale_custo_relativo>, supplement: none), #ref(<fig_apx_lac_custo_relativo>, supplement: none), #ref(<fig_apx_pers_custo_relativo>, supplement: none) e #ref(<fig_apx_frequency_custo_relativo>, supplement: none)).
 
-Essa variação vem sobretudo do algoritmo Greedy Best-First Search. Na persistência, seu custo relativo aumenta por um fator entre 1,34 e 1,63 entre os níveis extremos em todas as representações, enquanto o do algoritmo Weighted A\* diminui ligeiramente, por um fator entre 0,97 e 0,99 (@tab_tukey_niveis).
+Essa variação vem sobretudo do algoritmo _Greedy Best-First Search_. Na persistência, seu custo relativo aumenta por um fator entre 1,34 e 1,63 entre os níveis extremos em todas as representações, enquanto o do algoritmo _Weighted A\*_ diminui ligeiramente, por um fator entre 0,97 e 0,99 (@tab_tukey_niveis).
 
 \
 #figure(
-  caption: [Custo relativo por nível em cada teste (somente Weighted A\* e Greedy Best-First Search).],
+  caption: [Custo relativo por nível em cada teste (somente _Weighted A\*_ e _Greedy Best-First Search_).],
   supplement: "Tabela",
 )[
   #tabela-abnt(
@@ -1837,27 +1925,27 @@ Os resultados respondem em parte à questão central deste trabalho. As explica�
 
 == Esforço de busca e tempo
 
-A expectativa de que menos expansões levem a uma busca mais rápida não se confirma para o algoritmo A\*: ele expande menos vértices que o algoritmo de Dijkstra, mas não é mais rápido que ele (@res_comuns). Uma hipótese para esse resultado está no custo por vértice. O pico da lista aberta do algoritmo A\* é cerca de duas vezes o do algoritmo de Dijkstra em todos os testes (@tab_comum_pico), o que sugere mais operações sobre a estrutura de prioridade, além do cálculo da heurística a cada vértice gerado. Os valores por representação são compatíveis com essa hipótese (@tab_astar_dij): onde a redução de expansões é grande, como na grade 2.5D, os dois algoritmos levam o mesmo tempo, e onde ela é quase nula, como na grade voxelizada, o algoritmo A\* é mais lento, o que indica um custo maior por vértice expandido. A inicialização dos vetores de estado, abaixo de 0,5% do tempo de busca, não explica essa diferença. Confirmar essa hipótese exigiria medir essas operações separadamente.
+A expectativa de que menos expansões levem a uma busca mais rápida só se confirma em parte para o algoritmo _A\*_: ele expande menos vértices que o algoritmo de _Dijkstra_, exceto na grade voxelizada, onde a diferença não é significativa, mas só é mais rápido no grafo de vértices, e por pouco, de 3% a 7% (@res_comuns). Uma hipótese para esse resultado está no custo por vértice. O pico da lista aberta do algoritmo _A\*_ é cerca de duas vezes o do algoritmo de _Dijkstra_ em todos os testes (@tab_comum_pico), o que sugere mais operações sobre a estrutura de prioridade, além do cálculo da heurística a cada vértice gerado. Os valores por representação são compatíveis com essa hipótese (@tab_astar_dij): onde a redução de expansões é grande, como na grade 2.5D, os dois algoritmos levam o mesmo tempo, e onde ela é quase nula, como na grade voxelizada, o algoritmo _A\*_ é mais lento, o que indica um custo maior por vértice expandido. A inicialização dos vetores de estado, abaixo de 0,5% do tempo de busca, não explica essa diferença. Confirmar essa hipótese exigiria medir essas operações separadamente. Entre elas, a heurística euclidiana (@formula_euclidiana) calcula uma raiz quadrada a cada vértice gerado, um custo que o algoritmo de _Dijkstra_ não tem. Repetir a comparação com implementações otimizadas desse cálculo permitiria verificar se o padrão observado se mantém.
 
-O algoritmo Greedy Best-First Search está no extremo oposto. Na escala, ele expande cerca de 1/480 dos vértices expandidos pelo algoritmo de Dijkstra e é o mais rápido em todos os testes. O ganho tem um custo, já que seus caminhos ficam entre 18% e 28% mais caros que os do algoritmo de Dijkstra (@tab_comum_custo). O algoritmo Weighted A\*, com peso 1,5, fica em um ponto intermediário, com custo entre 3% e 4% acima do de referência. A ponderação da heurística, na formulação de #cite(<pohl1970heuristic>, form: "prose"), troca a garantia de caminho ótimo por uma busca menos extensa, e os valores observados seguem essa troca. Além disso, o algoritmo Weighted A\* é mais rápido que os algoritmos de Dijkstra e A\*, mas tem o maior pico da lista aberta (@tab_comum_pico). Tempo e memória, portanto, não devem ser tratados como um único critério.
+O algoritmo _Greedy Best-First Search_ está no extremo oposto. Na escala, ele expande cerca de 1/480 dos vértices expandidos pelo algoritmo de _Dijkstra_ e é o mais rápido em todos os testes. O ganho tem um custo, já que seus caminhos ficam entre 18% e 28% mais caros que os do algoritmo de _Dijkstra_ (@tab_comum_custo). O algoritmo _Weighted A\*_, com peso 1,5, fica em um ponto intermediário, com custo entre 3% e 4% acima do de referência. A ponderação da heurística, na formulação de #cite(<pohl1970heuristic>, form: "prose"), troca a garantia de caminho ótimo por uma busca menos extensa, e os valores observados seguem essa troca. Além disso, o algoritmo _Weighted A\*_ é mais rápido que os algoritmos de _Dijkstra_ e _A\*_, mas tem o maior pico da lista aberta (@tab_comum_pico). Tempo e memória, portanto, não devem ser tratados como um único critério.
 
 == Efeito da representação
 
-A ordem entre as representações depende do algoritmo: entre as duas grades, a 2.5D é a mais lenta para o algoritmo de Dijkstra e a mais rápida para o algoritmo Weighted A\* (@res_comuns). A escolha da representação, portanto, só pode ser feita em conjunto com a do algoritmo. O grafo dual, a representação mais lenta, também é a que mais expande vértices, o que é coerente com a sua construção, na qual cada polígono da malha se torna um vértice, o que lhe dá cerca do dobro dos vértices do grafo de vértices (@tab_comum_exp e @tab_tamanho_grafos). Nesses dois grafos, o número de vértices cresce com o relevo, de modo que parte do efeito do terreno sobre eles decorre do tamanho do grafo, enquanto nas grades o tamanho é fixo para cada dimensão.
+A ordem entre as representações depende do algoritmo: entre as duas grades, a 2.5D é a mais lenta para o algoritmo de _Dijkstra_ e a mais rápida para o algoritmo _Weighted A\*_ (@res_comuns). A escolha da representação, portanto, só pode ser feita em conjunto com a do algoritmo. O grafo dual, a representação mais lenta, também é a que mais expande vértices, o que é coerente com a sua construção, na qual cada polígono da malha se torna um vértice, o que lhe dá cerca do dobro dos vértices do grafo de vértices (@tab_comum_exp e @tab_tamanho_grafos). Nesses dois grafos, o número de vértices cresce com o relevo, de modo que parte do efeito do terreno sobre eles decorre do tamanho do grafo, enquanto nas grades o tamanho é fixo para cada dimensão.
 
-Uma hipótese para o algoritmo de Dijkstra ser mais lento na grade 2.5D que na grade voxelizada é o número de arestas. Com vizinhança de oito direções, a grade 2.5D tem cerca de quatro arestas por vértice, o dobro da grade voxelizada (@tab_tamanho_grafos), e o algoritmo de Dijkstra, que expande praticamente todos os vértices, examina todas elas. A comparação, porém, também envolve a altura discretizada da grade voxelizada, e os dois efeitos não foram separados (@ameacas).
+Uma hipótese para o algoritmo de _Dijkstra_ ser mais lento na grade 2.5D que na grade voxelizada é o número de arestas. Com vizinhança de oito direções, a grade 2.5D tem cerca de quatro arestas por vértice, o dobro da grade voxelizada (@tab_tamanho_grafos), e o algoritmo de _Dijkstra_, que expande praticamente todos os vértices, examina todas elas. A comparação, porém, também envolve a altura discretizada da grade voxelizada, e os dois efeitos não foram separados (@ameacas).
 
-O grafo de vértices tem o maior custo relativo médio entre as representações. Esse resultado deve ser lido com cautela, porque o custo relativo toma como referência o algoritmo de Dijkstra em cada representação e, por isso, não é diretamente comparável entre elas, como discutido nas ameaças à validade (@ameacas).
+O grafo de vértices tem o maior custo relativo médio entre as representações. Esse resultado deve ser lido com cautela, porque o custo relativo toma como referência o algoritmo de _Dijkstra_ em cada representação e, por isso, não é diretamente comparável entre elas, como discutido nas ameaças à validade (@ameacas).
 
-Além disso, o tempo de busca não inclui a construção dos grafos, cujo custo difere entre as representações (@tab_construcao). Nas grades, a construção leva menos de 0,1 s. No grafo dual, a construção e a extração da malha pelo Marching Cubes somam entre cerca de 3,3 e 14,9 s por terreno, enquanto o tempo médio de busca nessa representação fica entre 106 e 245 ms (@tab_comum_tempo). O critério de tempo de busca, portanto, favorece os grafos de vértices e dual, e uma comparação de desempenho total depende do número de buscas feitas sobre o mesmo grafo.
+Além disso, o tempo de busca não inclui a construção dos grafos, cujo custo difere entre as representações (@tab_construcao). Nas grades, a construção leva menos de 0,1 s. No grafo dual, a construção e a extração da malha pelo _Marching Cubes_ somam entre cerca de 3,3 e 14,9 s por terreno, enquanto o tempo médio de busca nessa representação fica entre 106 e 245 ms (@tab_comum_tempo). O critério de tempo de busca, portanto, favorece os grafos de vértices e dual, e uma comparação de desempenho total depende do número de buscas feitas sobre o mesmo grafo.
 
 == Efeito das características do terreno
 
 A escala aumenta o esforço sem alterar significativamente a qualidade relativa do caminho. O tempo de busca quase triplica entre os níveis extremos (razão 2,81), enquanto o custo relativo não varia de forma significativa (p = 0,059). Lacunaridade e persistência, que aumentam o detalhe do relevo, elevam tempo, expansões e custo. O mesmo sentido se observa quando o comprimento de onda base diminui, pois as feições do relevo ficam menores: o tempo de busca cai para 0,41 do valor inicial quando o valor sobe de 200 para 500 (@tab_nivel_tempo).
 
-A persistência tem o maior efeito sobre o tempo, que quadruplica entre os níveis extremos (razão 4,09). O custo também responde a ela, mas de forma desigual entre os algoritmos. O custo do algoritmo Greedy Best-First Search aumenta entre 1,34 e 1,63 vez em todas as representações, enquanto o do algoritmo Weighted A\* diminui levemente (@tab_tukey_niveis). Uma hipótese é que esse algoritmo, que orienta a expansão apenas pela estimativa até o destino e ignora o custo já percorrido, siga caminhos mais caros em relevos mais irregulares. Essa hipótese não foi testada diretamente.
+A persistência tem o maior efeito sobre o tempo, que quadruplica entre os níveis extremos (razão 4,09). O custo também responde a ela, mas de forma desigual entre os algoritmos. O custo do algoritmo _Greedy Best-First Search_ aumenta entre 1,34 e 1,63 vez em todas as representações, enquanto o do algoritmo _Weighted A\*_ diminui levemente (@tab_tukey_niveis). Uma hipótese é que o algoritmo _Greedy Best-First Search_, que orienta a expansão apenas pela estimativa até o destino e ignora o custo já percorrido, siga caminhos mais caros em relevos mais irregulares. Essa hipótese não foi testada diretamente.
 
-O algoritmo Weighted A\* também mostra que o efeito do terreno depende da representação: sob variação de persistência, seu tempo cresce muito mais na grade 2.5D que na voxelizada (@fig_res_pers_tempo). Já o algoritmo de Dijkstra é a exceção nas grades, pois seu número de vértices expandidos não responde à lacunaridade, à persistência nem ao comprimento de onda (@res_expandidos). Essa constância decorre das consultas. Como o destino é o canto oposto do terreno, ele está entre os últimos vértices retirados da lista aberta, e o algoritmo de Dijkstra expande entre 99,8% e 100% dos vértices das grades. Como o número de vértices das grades não muda com esses parâmetros, o número de vértices expandidos também não muda. Nos grafos de vértices e dual, a cobertura também fica acima de 99,4%, mas o número de vértices cresce com o relevo.
+O algoritmo _Weighted A\*_ também mostra que o efeito do terreno depende da representação: sob variação de persistência, seu tempo cresce muito mais na grade 2.5D que na voxelizada (@fig_res_pers_tempo). Já o algoritmo de _Dijkstra_ é a exceção nas grades, pois seu número de vértices expandidos não responde à lacunaridade, à persistência nem ao comprimento de onda (@res_expandidos). Essa constância decorre das consultas. Como o destino é o canto oposto do terreno, ele está entre os últimos vértices retirados da lista aberta, e o algoritmo de _Dijkstra_ expande entre 99,8% e 100% dos vértices das grades. Como o número de vértices das grades não muda com esses parâmetros, o número de vértices expandidos também não muda. Nos grafos de vértices e dual, a cobertura também fica acima de 99,4%, mas o número de vértices cresce com o relevo.
 
 == Recomendações <recomendacoes>
 
@@ -1874,8 +1962,8 @@ A @tab_recomendacoes resume, para cada prioridade, a combinação de representa�
     align: (left, left, left),
     [*Prioridade*], [*Combinação*], [*Ressalvas*],
     [Menor tempo de busca], [GBFS na grade 2.5D], [Caminhos entre 18% e 28% mais caros que o de referência (@tab_comum_custo), com excesso que cresce com a persistência (@res_custo).],
-    [Caminho ótimo e menor pico da lista aberta], [Dijkstra na grade voxelizada], [O caminho é ótimo no grafo voxelizado, de altura discretizada e vizinhança de quatro direções, e seu custo não é comparável ao das outras representações.],
-    [Equilíbrio entre tempo e custo], [Weighted A\* na grade 2.5D], [Custo cerca de 3% acima do de referência e maior pico da lista aberta entre os algoritmos (@tab_comum_pico). Em relevo de persistência alta, o tempo cresce a ponto de superar o do Dijkstra na grade voxelizada (@fig_res_pers_tempo).],
+    [Caminho ótimo e menor pico da lista aberta], [_Dijkstra_ na grade voxelizada], [O caminho é ótimo no grafo voxelizado, de altura discretizada e vizinhança de quatro direções, e seu custo não é comparável ao das outras representações.],
+    [Equilíbrio entre tempo e custo], [_Weighted A\*_ na grade 2.5D], [Custo cerca de 3% acima do de referência e maior pico da lista aberta entre os algoritmos (@tab_comum_pico). Em relevo de persistência alta, o tempo cresce a ponto de superar o do _Dijkstra_ na grade voxelizada (@fig_res_pers_tempo).],
   )
   #v(.5em)
   Fonte: Elaborado pelo autor.
@@ -1887,13 +1975,13 @@ Os grafos de vértices e dual não aparecem entre as recomendações, pois não 
 
 Este trabalho buscou responder qual é a influência da representação navegável de um terreno 3D e das características do terreno no desempenho e na qualidade da busca de algoritmos clássicos. Os resultados indicam que ambas as escolhas alteram o desempenho, mas que o sentido e a magnitude desse efeito dependem do algoritmo. Não há uma combinação que seja a melhor em todos os critérios: a escolha depende de a prioridade ser o tempo de busca, o esforço de expansão ou a qualidade do caminho.
 
-Nas condições testadas, o algoritmo Greedy Best-First Search é o mais rápido em todos os testes, mas seus caminhos ficam entre 18% e 28% mais caros que os do algoritmo de Dijkstra (@tab_comum_custo). O algoritmo de Dijkstra serve de referência de qualidade, e o algoritmo A\* expande menos vértices sem reduzir o tempo de busca. O algoritmo Weighted A\* ocupa um meio-termo, com caminhos próximos aos de referência, ao custo de picos maiores da lista aberta (@tab_comum_pico).
+Nas condições testadas, o algoritmo _Greedy Best-First Search_ é o mais rápido em todos os testes, mas seus caminhos ficam entre 18% e 28% mais caros que os do algoritmo de _Dijkstra_ (@tab_comum_custo). O algoritmo de _Dijkstra_ serve de referência de qualidade, e o algoritmo _A\*_ expande menos vértices sem reduzir o tempo de busca. O algoritmo _Weighted A\*_ ocupa um meio-termo, com caminhos próximos aos de referência, ao custo de picos maiores da lista aberta (@tab_comum_pico).
 
-Os objetivos propostos foram cumpridos. A biblioteca de grafos foi estendida com uma estrutura leve, os quatro algoritmos foram implementados, um gerador de terrenos por ruído de Perlin foi desenvolvido com os parâmetros testados, as quatro representações navegáveis foram construídas, e as métricas foram coletadas automaticamente e analisadas por ANOVA com testes de Tukey. O ambiente 3D com execução concorrente foi implementado como ferramenta de visualização das malhas e dos caminhos. Ele não participa da coleta das métricas de busca, e a avaliação do seu gerenciador de tarefas está resumida no #link(<apendice_taskmaster>)[Apêndice D].
+Os objetivos propostos foram cumpridos. A biblioteca de grafos foi estendida com uma estrutura leve, os quatro algoritmos foram implementados, um gerador de terrenos por ruído de Perlin foi desenvolvido com os parâmetros testados, as quatro representações navegáveis foram construídas, e as métricas foram coletadas automaticamente e analisadas por ANOVA com testes de Tukey. A análise quantificou os efeitos do algoritmo, da representação e da interação entre eles, que é grande no tempo de busca ($eta_p^2$ entre 0,89 e 0,93), e o efeito de cada parâmetro do terreno, entre os quais a persistência tem o maior efeito sobre o tempo. O ambiente 3D com execução concorrente foi implementado como ferramenta de visualização das malhas e dos caminhos. Ele não participa da coleta das métricas de busca, e a avaliação do seu gerenciador de tarefas está resumida no #link(<apendice_taskmaster>)[Apêndice E].
 
 Assim, este trabalho contribui com uma comparação entre representações navegáveis avaliadas sobre os mesmos terrenos, com uma metodologia experimental reproduzível e com uma implementação de código aberto do gerador, das representações e dos algoritmos instrumentados, construída sobre a biblioteca de grafos Graph e o motor IFCG (ver Seções #ref(<lwgraph>, supplement: none) e #ref(<ifcg>, supplement: none)).
 
-Dentro das limitações apontadas nas ameaças à validade (@ameacas), trabalhos futuros podem estender a comparação a terrenos reais, a obstáculos dinâmicos e a outros pesos do algoritmo Weighted A\*, além de incluir na comparação estatística o custo de construção dos grafos, hoje apresentado apenas de forma descritiva (@tab_construcao). A escolha conjunta de representação e algoritmo, portanto, deve considerar tanto o tipo de terreno quanto a prioridade da aplicação.
+Dentro das limitações apontadas nas ameaças à validade (@ameacas), trabalhos futuros podem estender a comparação a terrenos reais e a obstáculos dinâmicos, avaliar a influência do peso $w$ do algoritmo _Weighted A\*_ sobre o desempenho e a qualidade do caminho e investigar por que o algoritmo _A\*_ não é mais rápido que o de _Dijkstra_, medindo separadamente o custo da heurística, além de incluir na comparação estatística o custo de construção dos grafos, hoje apresentado apenas de forma descritiva (@tab_construcao). A escolha conjunta de representação e algoritmo, portanto, deve considerar tanto o tipo de terreno quanto a prioridade da aplicação.
 
 #heading(numbering: none)[REFERÊNCIAS]
 
@@ -1901,7 +1989,13 @@ Dentro das limitações apontadas nas ameaças à validade (@ameacas), trabalhos
 
 #pagebreak()
 
-#heading(numbering: none)[APÊNDICE A -- Análise de variância] <apendice_anova>
+#heading(numbering: none)[APÊNDICE A -- Declaração de uso de inteligência artificial] <apendice_ia>
+
+O autor declara que o assistente de inteligência artificial Claude Code, com o modelo Claude Opus 5.5, foi utilizado como apoio na revisão textual e ortográfica, na redação de trechos a partir de dados e indicações fornecidos pelo autor e na formatação das tabelas deste trabalho. Também foi utilizado no desenvolvimento das funções de aquisição de dados, construídas sobre a base de software implementada pelo autor, e no tratamento estatístico dos dados. Todo o conteúdo gerado foi revisado pelo autor. A concepção do estudo, a implementação do software base, a execução dos experimentos e a análise científica são de inteira responsabilidade do autor.
+
+#pagebreak()
+
+#heading(numbering: none)[APÊNDICE B -- Análise de variância] <apendice_anova>
 
 Este apêndice apresenta a ANOVA em modelo _split-plot_ de cada teste: escala (@tab_anova_escala), lacunaridade (@tab_anova_lac), persistência (@tab_anova_pers) e comprimento de onda (@tab_anova_comp). Nas tabelas, N é o nível do parâmetro testado, A é o algoritmo e R é a representação navegável. Nos efeitos dentro do terreno, os graus de liberdade (gl) e o valor de p trazem a correção de Greenhouse-Geisser.
 
@@ -2098,13 +2192,13 @@ Este apêndice apresenta a ANOVA em modelo _split-plot_ de cada teste: escala (@
 ] <tab_anova_comp>
 
 
-#heading(numbering: none)[APÊNDICE B -- Comparações de Tukey] <apendice_tukey>
+#heading(numbering: none)[APÊNDICE C -- Comparações de Tukey] <apendice_tukey>
 
-Este apêndice resume as comparações do teste de Tukey. A @tab_tukey_alg traz, para cada teste e representação, a razão entre as médias geométricas dos algoritmos de Dijkstra e A\* no tempo de busca, nos vértices expandidos e no pico da lista aberta, com o valor de p entre parênteses. No custo relativo, a razão é entre os algoritmos Weighted A\* e Greedy Best-First Search. A @tab_tukey_niveis traz a razão entre o último e o primeiro nível de cada teste, por algoritmo, com o menor e o maior valor entre as quatro representações.
+Este apêndice resume as comparações do teste de Tukey. A @tab_tukey_alg traz, para cada teste e representação, a razão entre as médias geométricas dos algoritmos _A\*_ e de _Dijkstra_ no tempo de busca, nos vértices expandidos e no pico da lista aberta, com o valor de p entre parênteses. Valores abaixo de 1 indicam que o algoritmo _A\*_ tem a menor média. A @tab_tukey_custo traz a mesma comparação para o custo relativo, entre os algoritmos _Weighted A\*_ e _Greedy Best-First Search_. A @tab_tukey_niveis traz a razão entre o último e o primeiro nível de cada teste, por algoritmo, com o menor e o maior valor entre as quatro representações.
 
 \
 #figure(
-  caption: [Razão das médias geométricas do Dijkstra (p) por representação.],
+  caption: [Razão entre as médias geométricas do _A\*_ e do _Dijkstra_ por representação, com o valor de p do teste de Tukey entre parênteses.],
   supplement: "Tabela",
 )[
   #set text(size: 9pt)
@@ -2113,26 +2207,42 @@ Este apêndice resume as comparações do teste de Tukey. A @tab_tukey_alg traz,
     columns: (auto, auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, left, center, center, center, center),
     [*Teste*], [*Métrica*], [*Grade \ 2.5D*], [*Grade \ voxelizada*], [*Grafo de \ vértices*], [*Grafo \ dual*],
-    table.cell(rowspan: 4)[Escala], [Tempo], [0,965 (0,088)], [0,793 (< 0,001)], [1,035 (0,111)], [0,953 (0,009)],
-    [Expandidos], [1,532 (< 0,001)], [1,034 (0,117)], [1,466 (< 0,001)], [1,239 (< 0,001)],
-    [Pico da lista aberta], [0,419 (< 0,001)], [0,561 (< 0,001)], [0,446 (< 0,001)], [0,549 (< 0,001)],
-    [Custo (WA\* / GBFS)], [0,886 (< 0,001)], [0,814 (< 0,001)], [0,834 (< 0,001)], [0,847 (< 0,001)],
-    table.cell(rowspan: 4)[Lacuna-\ ridade], [Tempo], [1,010 (0,930)], [0,813 (< 0,001)], [1,072 (< 0,001)], [0,981 (0,642)],
-    [Expandidos], [1,664 (< 0,001)], [1,037 (0,104)], [1,526 (< 0,001)], [1,287 (< 0,001)],
-    [Pico da lista aberta], [0,387 (< 0,001)], [0,550 (< 0,001)], [0,445 (< 0,001)], [0,548 (< 0,001)],
-    [Custo (WA\* / GBFS)], [0,902 (< 0,001)], [0,832 (< 0,001)], [0,847 (< 0,001)], [0,856 (< 0,001)],
-    table.cell(rowspan: 4)[Persis-\ tência], [Tempo], [0,990 (0,894)], [0,821 (< 0,001)], [1,044 (0,014)], [0,966 (0,072)],
-    [Expandidos], [1,549 (< 0,001)], [1,030 (0,183)], [1,474 (< 0,001)], [1,260 (< 0,001)],
-    [Pico da lista aberta], [0,419 (< 0,001)], [0,581 (< 0,001)], [0,454 (< 0,001)], [0,555 (< 0,001)],
-    [Custo (WA\* / GBFS)], [0,820 (< 0,001)], [0,784 (< 0,001)], [0,800 (< 0,001)], [0,810 (< 0,001)],
-    table.cell(rowspan: 4)[Comp. de \ onda], [Tempo], [1,010 (0,923)], [0,814 (< 0,001)], [1,050 (0,010)], [0,976 (0,434)],
-    [Expandidos], [1,723 (< 0,001)], [1,030 (0,234)], [1,518 (< 0,001)], [1,292 (< 0,001)],
-    [Pico da lista aberta], [0,376 (< 0,001)], [0,560 (< 0,001)], [0,438 (< 0,001)], [0,542 (< 0,001)],
-    [Custo (WA\* / GBFS)], [0,923 (< 0,001)], [0,849 (< 0,001)], [0,869 (< 0,001)], [0,874 (< 0,001)],
+    table.cell(rowspan: 3, align: left + horizon)[Escala], [Tempo], [1,036 (0,088)], [1,260 (< 0,001)], [0,966 (0,111)], [1,049 (0,009)],
+    [Expandidos], [0,653 (< 0,001)], [0,968 (0,117)], [0,682 (< 0,001)], [0,807 (< 0,001)],
+    [Pico da lista aberta], [2,385 (< 0,001)], [1,781 (< 0,001)], [2,240 (< 0,001)], [1,821 (< 0,001)],
+    table.cell(rowspan: 3, align: left + horizon)[Lacunaridade], [Tempo], [0,990 (0,930)], [1,231 (< 0,001)], [0,933 (< 0,001)], [1,019 (0,642)],
+    [Expandidos], [0,601 (< 0,001)], [0,965 (0,104)], [0,655 (< 0,001)], [0,777 (< 0,001)],
+    [Pico da lista aberta], [2,584 (< 0,001)], [1,817 (< 0,001)], [2,246 (< 0,001)], [1,826 (< 0,001)],
+    table.cell(rowspan: 3, align: left + horizon)[Persistência], [Tempo], [1,010 (0,894)], [1,218 (< 0,001)], [0,958 (0,014)], [1,036 (0,072)],
+    [Expandidos], [0,646 (< 0,001)], [0,971 (0,183)], [0,679 (< 0,001)], [0,794 (< 0,001)],
+    [Pico da lista aberta], [2,388 (< 0,001)], [1,722 (< 0,001)], [2,203 (< 0,001)], [1,803 (< 0,001)],
+    table.cell(rowspan: 3, align: left + horizon)[Comp. de onda], [Tempo], [0,990 (0,923)], [1,228 (< 0,001)], [0,952 (0,010)], [1,024 (0,434)],
+    [Expandidos], [0,581 (< 0,001)], [0,971 (0,234)], [0,659 (< 0,001)], [0,774 (< 0,001)],
+    [Pico da lista aberta], [2,662 (< 0,001)], [1,784 (< 0,001)], [2,285 (< 0,001)], [1,844 (< 0,001)],
   )
   #v(.5em)
   Fonte: Elaborado pelo autor.
 ] <tab_tukey_alg>
+
+\
+#figure(
+  caption: [Razão entre as médias geométricas do custo relativo do _Weighted A\*_ e do _Greedy Best-First Search_ por representação, com o valor de p do teste de Tukey entre parênteses.],
+  supplement: "Tabela",
+)[
+  #set text(size: 9pt)
+  #set par(justify: false)
+  #tabela-abnt(
+    columns: (auto, 1fr, 1fr, 1fr, 1fr),
+    align: (left, center, center, center, center),
+    [*Teste*], [*Grade \ 2.5D*], [*Grade \ voxelizada*], [*Grafo de \ vértices*], [*Grafo \ dual*],
+    [Escala], [0,886 (< 0,001)], [0,814 (< 0,001)], [0,834 (< 0,001)], [0,847 (< 0,001)],
+    [Lacunaridade], [0,902 (< 0,001)], [0,832 (< 0,001)], [0,847 (< 0,001)], [0,856 (< 0,001)],
+    [Persistência], [0,820 (< 0,001)], [0,784 (< 0,001)], [0,800 (< 0,001)], [0,810 (< 0,001)],
+    [Comp. de onda], [0,923 (< 0,001)], [0,849 (< 0,001)], [0,869 (< 0,001)], [0,874 (< 0,001)],
+  )
+  #v(.5em)
+  Fonte: Elaborado pelo autor.
+] <tab_tukey_custo>
 
 \
 #figure(
@@ -2145,20 +2255,20 @@ Este apêndice resume as comparações do teste de Tukey. A @tab_tukey_alg traz,
     columns: (auto, auto, 1fr, 1fr, 1fr, 1fr),
     align: (left, left, center, center, center, center),
     [*Teste*], [*Algoritmo*], [*Tempo*], [*Expandidos*], [*Pico*], [*Custo*],
-    table.cell(rowspan: 4)[Escala \ (800/500)], [Dijkstra], [2,64–2,81], [2,56–2,58], [1,58–1,61], [—],
-    [A\*], [2,69–2,93], [2,57–2,67], [1,56–1,64], [—],
+    table.cell(rowspan: 4)[Escala \ (800/500)], [_Dijkstra_], [2,64–2,81], [2,56–2,58], [1,58–1,61], [—],
+    [_A\*_], [2,69–2,93], [2,57–2,67], [1,56–1,64], [—],
     [WA\*], [2,75–3,95], [2,62–3,70], [1,60–1,81], [0,998–1,003#super[(3)]],
     [GBFS], [2,26–2,52], [1,74–1,92], [1,61–1,66], [1,008–1,021#super[(3)]],
-    table.cell(rowspan: 4)[Lacunaridade \ (2,25/1,5)], [Dijkstra], [1,20–1,95], [1,00–1,72#super[(2)]], [1,34–1,53], [—],
-    [A\*], [1,29–2,42], [1,03–2,22], [0,85–1,45], [—],
+    table.cell(rowspan: 4)[Lacunaridade \ (2,25/1,5)], [_Dijkstra_], [1,20–1,95], [1,00–1,72#super[(2)]], [1,34–1,53], [—],
+    [_A\*_], [1,29–2,42], [1,03–2,22], [0,85–1,45], [—],
     [WA\*], [1,80–10,73], [1,77–9,98], [0,64–2,35], [0,976–1,009],
     [GBFS], [1,13–2,12], [1,20–2,20], [1,07–1,44], [1,132–1,288],
-    table.cell(rowspan: 4)[Persistência \ (0,7/0,3)], [Dijkstra], [1,36–3,74], [1,00–2,95], [1,92–2,52], [—],
-    [A\*], [1,44–4,95], [1,05–4,20], [0,97–2,30#super[(1)]], [—],
+    table.cell(rowspan: 4)[Persistência \ (0,7/0,3)], [_Dijkstra_], [1,36–3,74], [1,00–2,95], [1,92–2,52], [—],
+    [_A\*_], [1,44–4,95], [1,05–4,20], [0,97–2,30#super[(1)]], [—],
     [WA\*], [2,44–39,93], [2,39–36,97], [0,61–3,23], [0,968–0,991],
     [GBFS], [1,36–4,77], [1,64–6,11], [1,16–1,97], [1,337–1,631],
-    table.cell(rowspan: 4)[Comp. de onda \ (500/200)], [Dijkstra], [0,47–0,85], [0,57–1,00], [0,63–0,73], [—],
-    [A\*], [0,45–0,80], [0,49–1,00#super[(1)]], [0,71–1,21], [—],
+    table.cell(rowspan: 4)[Comp. de onda \ (500/200)], [_Dijkstra_], [0,47–0,85], [0,57–1,00], [0,63–0,73], [—],
+    [_A\*_], [0,45–0,80], [0,49–1,00#super[(1)]], [0,71–1,21], [—],
     [WA\*], [0,07–0,48], [0,06–0,47], [0,43–1,91], [0,977–1,024],
     [GBFS], [0,45–0,89], [0,45–0,82], [0,71–0,94], [0,792–0,897],
   )
@@ -2167,9 +2277,9 @@ Este apêndice resume as comparações do teste de Tukey. A @tab_tukey_alg traz,
   Fonte: Elaborado pelo autor.
 ] <tab_tukey_niveis>
 
-#heading(numbering: none)[APÊNDICE C -- Figuras complementares] <apendice_figuras>
+#heading(numbering: none)[APÊNDICE D -- Figuras complementares] <apendice_figuras>
 
-Este apêndice reúne as figuras de vértices expandidos e de custo relativo dos quatro testes, que complementam as figuras de tempo de busca da @res_tempo. Em cada figura, os pontos são médias geométricas dos terrenos, e as barras indicam o intervalo de confiança de 95%. O custo relativo é apresentado apenas para os algoritmos Weighted A\* e Greedy Best-First Search.
+Este apêndice reúne as figuras de vértices expandidos e de custo relativo dos quatro testes, que complementam as figuras de tempo de busca da @res_tempo. Em cada figura, os pontos são médias geométricas dos terrenos, e as barras indicam o intervalo de confiança de 95%. O custo relativo é apresentado apenas para os algoritmos _Weighted A\*_ e _Greedy Best-First Search_.
 
 \
 #figure(
@@ -2259,13 +2369,13 @@ Este apêndice reúne as figuras de vértices expandidos e de custo relativo dos
  Fonte: Elaborado pelo autor.
 ] <fig_apx_frequency_custo_relativo> \ #v(-1.5em)
 
-#heading(numbering: none)[APÊNDICE D -- Avaliação do TaskMaster] <apendice_taskmaster>
+#heading(numbering: none)[APÊNDICE E -- Avaliação do TaskMaster] <apendice_taskmaster>
 
-Este apêndice resume a avaliação do _TaskMaster_ (ver @ifcg), feita em um estudo complementar a este trabalho. O estudo foi desenvolvido pelo autor na disciplina de Programação de Alto Desempenho e apresentado como pôster na MEPEC 2026, em coautoria com Paulo César Rodacki Gomes, Ricardo de la Rocha Ladeira e Jurandir Domingues Junior. O código está em repositório público#footnote[Disponível em: #link("https://github.com/andrevbastos/pad")].
+Este apêndice resume a avaliação do TaskMaster (ver @ifcg), feita em um estudo complementar a este trabalho. O estudo foi desenvolvido pelo autor na disciplina de Programação de Alto Desempenho e apresentado como pôster na MEPEC 2026, em coautoria com Paulo César Rodacki Gomes, Ricardo de la Rocha Ladeira e Jurandir Domingues Junior. O código está em repositório público#footnote[Disponível em: #link("https://github.com/andrevbastos/pad")].
 
 O experimento mede a geração de um terreno, que compreende o mapa de altura por ruído de Perlin (ver @perlin) e a construção da malha triangular correspondente. A busca de caminhos não faz parte dessa avaliação.
 
-São comparados dois modos. No sequencial, a geração ocorre na _thread_ principal, a mesma que executa o laço de renderização. No paralelo, a _thread_ principal apenas delega a geração ao _TaskMaster_, que a executa nas _threads_ trabalhadoras. Cada modo é avaliado em dois cenários: isolado, sem o motor gráfico, e integrado ao IFCG, com a taxa de quadros limitada a 60 quadros por segundo (FPS, do inglês _frames per second_).
+São comparados dois modos. No sequencial, a geração ocorre na _thread_ principal, a mesma que executa o laço de renderização. No paralelo, a _thread_ principal apenas delega a geração ao TaskMaster, que a executa nas _threads_ trabalhadoras. Cada modo é avaliado em dois cenários: isolado, sem o motor gráfico, e integrado ao IFCG, com a taxa de quadros limitada a 60 quadros por segundo (FPS, do inglês _frames per second_).
 
 A dimensão do terreno varia de 100 × 100 a 1000 × 1000 vértices, em dez níveis, com seis oitavas. Cada execução gera 20 terrenos por nível, e são feitas cinco execuções por modo, o que resulta em 100 medições por nível. O ambiente difere do descrito na Metodologia: o processador é o mesmo, mas com o governador de frequência _performance_, o turbo desligado, a rede desativada e pausas de 10 segundos entre as execuções. O modo sequencial é fixado no núcleo 2, e o paralelo usa todos os núcleos. O estudo também varia o número de oitavas, com resultados no mesmo sentido, que não são reproduzidos aqui.
 
@@ -2297,12 +2407,12 @@ A @tab_taskmaster apresenta o cenário integrado ao motor gráfico. No modo sequ
 
 No cenário isolado, a execução completa, com 400 terrenos somados os testes de dimensão e de oitavas, leva em média 250,32 s no modo sequencial e 46,69 s no paralelo, uma razão de 5,36.
 
-Em contrapartida, o tempo de geração de cada terreno é maior no modo paralelo: entre 1,7 e 1,9 vez o do sequencial no cenário integrado (@tab_taskmaster) e entre 2,1 e 2,2 vezes no isolado. A causa dessa diferença não foi isolada. O processador combina núcleos de desempenho e de eficiência, e o modo paralelo distribui as tarefas entre todos eles, enquanto o sequencial usa um único núcleo de desempenho. Além disso, a avaliação não inclui a busca de caminhos e, portanto, não mede o efeito do _TaskMaster_ sobre os algoritmos comparados neste trabalho.
+Em contrapartida, o tempo de geração de cada terreno é maior no modo paralelo: entre 1,7 e 1,9 vez o do sequencial no cenário integrado (@tab_taskmaster) e entre 2,1 e 2,2 vezes no isolado. A causa dessa diferença não foi isolada. O processador combina núcleos de desempenho e de eficiência, e o modo paralelo distribui as tarefas entre todos eles, enquanto o sequencial usa um único núcleo de desempenho. Além disso, a avaliação não inclui a busca de caminhos e, portanto, não mede o efeito do TaskMaster sobre os algoritmos comparados neste trabalho.
 
 
-#heading(numbering: none)[APÊNDICE E -- Tamanho e construção dos grafos] <apendice_tamanho>
+#heading(numbering: none)[APÊNDICE F -- Tamanho e construção dos grafos] <apendice_tamanho>
 
-Este apêndice apresenta, para cada teste e nível, o número de vértices |V| e de arestas |A| de cada representação, a razão entre o número de vértices e o número de colunas do mapa de altura, o tempo de construção do grafo e o tempo de extração da malha pelo Marching Cubes, além da declividade média dos terrenos. Os valores de tamanho e de declividade são médias dos 50 terrenos de cada nível, e os tempos são médias geométricas. A construção não inclui a extração da malha, que é a mesma para o grafo de vértices e o grafo dual.
+Este apêndice apresenta, para cada teste e nível, o número de vértices |V| e de arestas |A| de cada representação, a razão entre o número de vértices e o número de colunas do mapa de altura, o tempo de construção do grafo e o tempo de extração da malha pelo _Marching Cubes_, além da declividade média dos terrenos, nos testes de escala (@tab_apx_tamanho_scale), lacunaridade (@tab_apx_tamanho_lac), persistência (@tab_apx_tamanho_pers) e comprimento de onda (@tab_apx_tamanho_frequency). Os valores de tamanho e de declividade são médias dos 50 terrenos de cada nível, e os tempos são médias geométricas. A construção não inclui a extração da malha, que é a mesma para o grafo de vértices e o grafo dual.
 
 \
 #figure(
