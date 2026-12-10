@@ -413,6 +413,7 @@
     "GPU": [_Graphics Processing Unit_ (unidade de processamento gráfico)],
     "HSD": [_Honestly Significant Difference_ (diferença honestamente significativa)],
     "IFC": [Instituto Federal Catarinense],
+    "IFCG": [IFC Computação Gráfica],
     "MC": [_Marching Cubes_],
     "MEPEC": [Mostra de Ensino, Pesquisa, Extensão e Cidadania],
     "MIT": [_Massachusetts Institute of Technology_],
@@ -1996,7 +1997,7 @@ Dentro das limitações apontadas nas ameaças à validade (@ameacas), trabalhos
 
 #heading(numbering: none)[APÊNDICE A -- Declaração de uso de inteligência artificial] <apendice_ia>
 
-O autor declara que o assistente de inteligência artificial Claude Code, com o modelo Claude Opus 5.5, foi utilizado como apoio na revisão textual e ortográfica, na redação de trechos a partir de dados e indicações fornecidos pelo autor e na formatação das tabelas deste trabalho. Também foi utilizado no desenvolvimento das funções de aquisição de dados, construídas sobre a base de software implementada pelo autor, e no tratamento estatístico dos dados. Todo o conteúdo gerado foi revisado pelo autor. A concepção do estudo, a implementação do software base, a execução dos experimentos e a análise científica são de inteira responsabilidade do autor.
+O autor declara que o assistente de inteligência artificial Claude Code, ferramenta de linha de comando da Anthropic, foi utilizado com o modelo Claude Opus 5.5 entre julho e novembro de 2026, como apoio na revisão textual e ortográfica, na redação de trechos a partir de dados e indicações fornecidos pelo autor e na formatação das tabelas deste trabalho. Também foi utilizado no desenvolvimento das funções de aquisição de dados, construídas sobre a base de software implementada pelo autor, e no tratamento estatístico dos dados. O uso foi configurado por instruções persistentes definidas pelo autor. Essas instruções restringem a atuação do assistente ao trecho solicitado, exigem que cada alteração proposta seja apresentada no formato antes e depois e aprovada pelo autor antes de ser aplicada, e proíbem a inclusão de referências, dados ou resultados não fornecidos pelo autor. Os valores apresentados nos resultados foram obtidos pelos _scripts_ de coleta e de análise, e não gerados pelo modelo. Todo o conteúdo gerado foi revisado pelo autor. A concepção do estudo, a implementação do software base, a execução dos experimentos e a análise científica são de inteira responsabilidade do autor.
 
 #pagebreak()
 

@@ -434,7 +434,7 @@
     [Comp. de onda], [200; 275; 350; 500], [$l$ = 2; $p$ = 0,5],
   )
   #v(8pt)
-  50 terrenos por nível · 2 consultas por terreno
+  50 terrenos por nível • Lacunaridade limitada pelo Limite de Nyquist
 ]
 
 #slide[Protocolo estatístico][
@@ -569,7 +569,7 @@
     cab[Prioridade], cab[Combinação], cab[Ressalva],
     [Menor tempo], [GBFS + grade 2.5D], [Caminhos 18–28% mais caros (média das representações)],
     [Caminho ótimo e \ menor pico], [Dijkstra + grade voxelizada],
-    [Ótimo só no grafo voxelizado],
+    [Ótimo em relação ao grafo voxelizado, não ao terreno],
     [Equilíbrio], [WA\* + grade 2.5D], [Custo 3–4% acima (média das representações); maior pico; perde a
     vantagem com persistência alta],
   )
@@ -658,10 +658,10 @@
       [Onda], [0,870], [0,898], [0,925], [0,952],
     ),
     tab-w([Entre terrenos],
-      [Escala], [0,988], [*0,969*], [0,988], [*0,967*],
-      [Lac.], [0,996], [0,994], [*0,986*], [*0,977*],
-      [Pers.], [0,989], [0,989], [*0,976*], [*0,945*],
-      [Onda], [0,995], [0,996], [0,994], [*0,923*],
+      [Escala], [0,988], [0,969], [0,988], [0,967],
+      [Lac.], [0,996], [0,994], [0,986], [0,977],
+      [Pers.], [0,989], [0,989], [0,976], [0,945],
+      [Onda], [0,995], [0,996], [0,994], [0,923],
     ),
   )
   #legenda[Dentro: todos com p < 0,001 (n = 3.200; custo: 1.600). Entre
@@ -728,9 +728,9 @@
     align: (left, right, right, right, right),
     cab[Representação], cab[|A|/|V|], cab[|V| (milhões)], cab[|V|/coluna],
     cab[Construção (s)],
-    [Grade 2.5D], [3,99], [0,250–0,640], [1], [0,03–0,08],
+    [Grade 2.5D], [4,00], [0,250–0,640], [1], [0,03–0,08],
     [Grade voxelizada], [2,00], [0,250–0,640], [1], [0,03–0,09],
-    [Grafo de vértices], [2,99–3,00], [0,516–1,998], [2,1–6,5], [0,11–0,52],
+    [Grafo de vértices], [3,00], [0,516–1,998], [2,1–6,5], [0,11–0,52],
     [Grafo dual], [1,50], [1,030–3,989], [4,1–12,9], [2,51–10,72],
     [Marching Cubes], [—], [—], [—], [0,79–4,18],
   )

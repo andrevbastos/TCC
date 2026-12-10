@@ -16,45 +16,20 @@
 #place(top, scope: "parent", float: true,
   text(size: 14pt, weight: "bold")[Roteiro da apresentação])
 
-#bloco[Introdução][\~4 min]
-
-#s[1][Busca de caminhos em 3D]
-- Pathfinding: partida → objetivo; jogos e simulações em tempo real
-- 2D: aresta custa 1 · 3D: altura muda o custo
-- Representação + algoritmo → desempenho e qualidade
-
-#s[2][Pergunta e contribuições]
-- Ler a pergunta: *representação* e *características do terreno*
-- Mesmos terrenos → 4 grafos → mesmos algoritmos
-- Sementes registradas, ANOVA · código aberto (Graph, IFCG)
-
-#s[3][Objetivos]
-- Passar rápido: a lista é o caminho da implementação
-
 #s[4][Trabalhos relacionados]
 - Lacuna: cada estudo avalia *uma* representação
 - Nenhum dos estudos analisados compara representações estatisticamente
-- _Por que importa:_ quem faz jogo ou simulação escolhe representação e
-  algoritmo juntos, e faltava evidência para isso
-- Dang: voxels 3D · Kapi: grades 2D
-
-- _Transição:_ antes dos grafos, os algoritmos e o terreno
+- _Por que importa:_ quem faz jogo ou simulação escolhe representação e algoritmo juntos, e faltava evidência para isso.
 
 #bloco[Fundamentação][\~4 min]
 
 #s[5][Algoritmos]
 - Diferença está só em $f(n)$
-- A\*: ótimo com $h$ consistente · WA\*: $w$ = 1,5, custo ≤ 1,5·ótimo
-- GBFS: só $h$, rápido, sem garantia
+- A\*: ótimo com $h$ admissível (representa corretamente a abstração)
 - Heurística euclidiana 3D: peso da aresta é distância euclidiana → nunca superestima
 
-#s[6][Mapa de altura e Perlin]
-- Matriz $[0; 1]$ × altura $H$ · pixel → vértice (*só nas grades*)
-- Malhas: volume de voxels → Marching Cubes (seção 2.3.1 faz a ressalva)
-- Perlin: ruído gradiente, contínuo, relevo natural
-
 #s[6][Oitavas]
-- Cada oitava: mais frequência, menos amplitude
+- Cada oitava: mais frequência (mais detalhes), menos amplitude (menos influência)
 - Soma = terreno · 6 oitavas em todos os testes
 
 #s[7][Lacunaridade · persistência · onda]
@@ -63,11 +38,9 @@
 - Onda: tamanho da 1ª oitava → menor = feições menores
 
 #s[7][Voxels e Marching Cubes]
-- Grades: o mapa de altura já basta
-- Vértices e dual precisam de malha → colunas preenchidas com voxels
 - MC: 8 cantos de cada célula → quais triângulos colocar
 - _Se perguntarem Transvoxel:_ só as células regulares (= casos do MC); uma
-  única resolução, sem células de transição
+ única resolução, sem células de transição
 
 #s[8][Representações]
 - 2.5D: altura contínua, 8 vizinhos, sem cavidades
@@ -75,35 +48,10 @@
 - Vértices: malha do Marching Cubes · dual: triângulo → vértice (navmesh), \~2× vértices
 - Peso = distância 3D · nada removido por transitabilidade
 
-- _Transição:_ com as quatro representações, como foram comparadas?
-
-#bloco[Implementação e metodologia][\~4 min]
-
-#s[9][Pipeline]
-- Semente → mapa → duas grades direto
-- Malhas: mapa → volume de voxels → Marching Cubes → vértices/dual
-- Consulta → vértice mais próximo · 4 algoritmos no mesmo grafo
-- Construção do grafo fora do tempo medido
-
-#s[9][Implementação]
-- Já existiam: Graph (Estruturas de Dados 2) e IFCG (Computação Gráfica)
-- Do TCC: gerador, representações, buscas, lwGraph, TaskMaster, coleta
-- Imagem: mesmo terreno, 4 caminhos; visualizador não participa da coleta
-
-#s[10][Variáveis e níveis]
-- 4 × 4 × 4 · um parâmetro por vez
-- 50 terrenos/nível, os mesmos nas 4 representações
-- 2 consultas: diagonais, canto a canto · $H$ = dimensão
-- Custo relativo = custo ÷ Dijkstra (ótimo)
-
 #s[11][Protocolo estatístico]
 - Unidade = terreno · *ln* das métricas: efeitos multiplicativos
 - Nível entre terrenos; algoritmo e representação dentro
 - Tukey: quem difere de quem · $eta^2_p$: tamanho do efeito (0 a 1)
-
-- _Transição:_ com esse protocolo, o que apareceu?
-
-#bloco[Resultados][\~8 min]
 
 #s[12][Tempo de busca]
 - Como ler: painel = algoritmo, linha = representação, *eixo log*
@@ -134,8 +82,6 @@
 - Mais detalhe → mais tempo · persistência: 4×
 - Onda maior → relevo suave → 0,41
 - Escala: tempo ×2,81, custo sem diferença significativa (p = 0,059)
-
-- _Transição:_ isso é a média, que esconde diferenças entre combinações
 
 #s[16][Depende da combinação]
 - *Eixo log!*
